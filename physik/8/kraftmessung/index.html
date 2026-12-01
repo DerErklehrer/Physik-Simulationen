@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kräfte messen · Physik 8 II/III</title>
+<style>
+:root{color:#243a45;background:#f4f6f7;font-family:system-ui,"Segoe UI",sans-serif;--pink:#94154c;--orange:#96501b;--line:#d6dfe2}
+*{box-sizing:border-box}
+body{margin:0}
+main{width:min(100% - 32px,880px);margin:0 auto 2.5rem}
+nav{margin:1.2rem 0 1.65rem;font-size:.95rem}
+a{color:var(--pink)}
+h1{font-size:clamp(2rem,6vw,3rem);margin:0;line-height:1.12;letter-spacing:-.03em}
+.lead{margin:.65rem 0 1.15rem;font-size:1.08rem}
+section{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+svg{display:block;width:100%;height:auto;max-height:49vh;background:#f8fafb}
+svg text{font-family:inherit;fill:#243a45;font-size:17px}
+svg .small{font-size:15px}
+svg .force-label{fill:var(--orange);font-weight:700}
+.coil{fill:none;stroke:#354c5a;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#handle{cursor:grab;touch-action:none}
+#handle:active{cursor:grabbing}
+.values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.values>div{padding:.75rem 1rem}
+.values>div+div{border-left:1px solid var(--line)}
+.values span{display:block;font-weight:650;font-size:.9rem}
+.values output,.values strong{display:block;margin-top:.18rem;font-variant-numeric:tabular-nums}
+.controls{border-top:1px solid var(--line);padding:.9rem 1rem 1.05rem}
+.controls label{display:block;font-weight:650;margin-bottom:.3rem}
+input[type=range]{width:100%;max-width:480px;accent-color:var(--pink);margin:0;min-height:32px}
+.buttons{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.45rem}
+button{color:#243a45;background:#fff;border:1px solid #aebcc3;border-radius:8px;padding:.56rem .8rem;font:inherit;cursor:pointer}
+button:hover{background:#fceff5;border-color:var(--pink)}
+button.primary{color:#fff;background:var(--pink);border-color:var(--pink)}
+:focus-visible{outline:3px solid #b66a1e;outline-offset:3px}
+.task{margin:.95rem 0 .4rem}
+.note{font-size:.9rem;margin:.5rem 0;color:#435963}
+@media(max-width:520px){main{width:calc(100% - 24px)}nav{margin-bottom:1.05rem}svg{max-height:none}.lead{font-size:1rem}.values>div{padding:.65rem .7rem}.values span{font-size:.83rem}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Übersicht"><a href="../">← Physik 8 II/III</a></nav>
+<h1>Kräfte messen</h1>
+<p class="lead">Zieh am Federende oder ändere die Zugkraft mit dem Regler.</p>
+<section aria-label="Federvergleich">
+<svg id="figure" viewBox="0 0 560 365" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Zwei Zustände derselben Spiralfeder</title>
+<desc id="figure-desc">Links ist der Vergleichszustand mit einem Newton. Rechts ändern sich Verlängerung und Kraftpfeil mit der eingestellten Zugkraft. Die gestrichelte Ruhelinie liegt bei beiden Federn auf gleicher Höhe.</desc>
+<defs><marker id="tip" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12 Z" fill="#96501b"/></marker></defs>
+<path d="M112 66h90m135 0h90" stroke="#243a45" stroke-width="5"/>
+<path d="M22 146H530" stroke="#7b8b92" stroke-dasharray="6 5"/>
+<text x="24" y="136" class="small">Ruhelage</text>
+<text x="157" y="37" text-anchor="middle" font-weight="700">A · Vergleich</text>
+<text x="382" y="37" text-anchor="middle" font-weight="700">B · Dein Zug</text>
+<g id="ruler"></g>
+<path id="spring-a" class="coil"/>
+<path id="spring-b" class="coil"/>
+<g id="dimension-a" stroke="#465b64"></g>
+<g id="dimension-b" stroke="#465b64"></g>
+<line id="force-a" x1="157" x2="157" stroke="#96501b" stroke-width="4" marker-end="url(#tip)"/>
+<line id="force-b" x1="382" x2="382" stroke="#96501b" stroke-width="4" marker-end="url(#tip)"/>
+<text id="label-a" x="172" class="force-label">F⃗</text>
+<text id="label-b" x="397" class="force-label">F⃗</text>
+<circle id="handle" cx="382" cy="176" r="20" fill="#94154c" fill-opacity=".08" stroke="#94154c" stroke-opacity=".65" stroke-width="1.5"/>
+<circle id="joint-a" cx="157" r="4" fill="#243a45" pointer-events="none"/>
+<circle id="joint-b" cx="382" r="4" fill="#94154c" pointer-events="none"/>
+</svg>
+<div class="values">
+  <div><span>Feder A</span><strong>1 N · 2 cm</strong></div>
+  <div><span>Feder B</span><output id="values-b" for="force" aria-live="polite"></output></div>
+</div>
+<div class="controls">
+<label for="force">Zugkraft an Feder B</label>
+<input id="force" type="range" min="0" max="4" step="0.5" value="1">
+<div class="buttons">
+<button id="equal" type="button">Wie bei A</button>
+<button id="double" class="primary" type="button">Doppelt so stark wie A</button>
+<button id="release" type="button">Loslassen</button>
+</div>
+</div>
+</section>
+<p class="task"><strong>Vergleiche.</strong> Was passiert mit der Verlängerung und der Pfeillänge, wenn du doppelt so stark ziehst wie bei A?</p>
+<p class="note">Das Modell zeigt dieselbe Feder im linearen Bereich. Die Skala misst die Verlängerung ab der Ruhelage. Der orange Pfeil zeigt die Zugkraft am Federende.</p>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const input = el('force');
+const figure = el('figure');
+const baseline = 146;
+const cmStep = 12;
+const cmPerNewton = 2;
+const arrowPerNewton = 24;
+const formatter = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 });
+const number = value => formatter.format(value);
+
+el('ruler').innerHTML = '<text x="489" y="122" class="small">cm</text>' +
+  Array.from({length: 9}, (_, i) => {
+    const y = baseline + i*cmStep;
+    const label = i%2 === 0 ? '<text x="519" y="'+(y+5)+'" class="small">'+i+'</text>' : '';
+    return '<path d="M487 '+y+'h'+(i%2 === 0 ? 24 : 12)+'" stroke="#576d78"/>'+label;
+  }).join('') + '<path d="M487 146v96" stroke="#576d78"/>';
+
+function springPath(x, endY) {
+  let d = 'M'+x+' 67V78';
+  for(let i=0;i<=168;i++) {
+    const t=i/168;
+    const px=x+27*Math.sin(14*Math.PI*t);
+    const py=78+(endY-88)*t+3*(1-Math.cos(14*Math.PI*t));
+    d+=' L'+px.toFixed(2)+' '+py.toFixed(2);
+  }
+  return d+' V'+endY;
+}
+
+function renderSpring(key, x, force) {
+  const endY = baseline + force * cmPerNewton * cmStep;
+  const tipY = endY + force * arrowPerNewton;
+  el('spring-'+key).setAttribute('d',springPath(x,endY));
+  const line = el('force-'+key);
+  line.setAttribute('y1',endY);
+  line.setAttribute('y2',tipY);
+  line.style.display=force ? '' : 'none';
+  const label = el('label-'+key);
+  label.setAttribute('y',(endY+tipY)/2+5);
+  label.style.display=force ? '' : 'none';
+  el('joint-'+key).setAttribute('cy',endY);
+  const markerX=x-60;
+  el('dimension-'+key).innerHTML=force ?
+    '<path d="M'+markerX+' '+baseline+'v'+(endY-baseline)+'m-6 0h12m-12 '+(baseline-endY)+'h12" fill="none"/>' : '';
+  return endY;
+}
+
+function refresh() {
+  const force = Number(input.value);
+  const endY = renderSpring('b',382,force);
+  el('handle').setAttribute('cy',endY);
+  const description = number(force)+' N · '+number(force*cmPerNewton)+' cm';
+  el('values-b').textContent=description;
+  input.setAttribute('aria-valuetext', number(force)+' Newton');
+}
+
+function setForce(value) {
+  input.value=String(Math.max(0,Math.min(4,Math.round(value*2)/2)));
+  refresh();
+}
+
+let activePointer = null;
+let startY = 0;
+let startForce = 0;
+function svgY(event) {
+  const point=figure.createSVGPoint();
+  point.x=event.clientX;
+  point.y=event.clientY;
+  return point.matrixTransform(figure.getScreenCTM().inverse()).y;
+}
+const handle=el('handle');
+handle.addEventListener('pointerdown', event => {
+  if(activePointer !== null || event.button !== 0) return;
+  activePointer=event.pointerId;
+  startY=svgY(event);
+  startForce=Number(input.value);
+  handle.setPointerCapture(activePointer);
+  event.preventDefault();
+});
+handle.addEventListener('pointermove', event => {
+  if(event.pointerId !== activePointer) return;
+  setForce(startForce+(svgY(event)-startY)/(cmPerNewton*cmStep));
+});
+for(const eventName of ['pointerup','pointercancel','lostpointercapture']) {
+  handle.addEventListener(eventName, event => {
+    if(event.pointerId === activePointer) activePointer=null;
+  });
+}
+input.addEventListener('input',refresh);
+el('equal').addEventListener('click',()=>setForce(1));
+el('double').addEventListener('click',()=>setForce(2));
+el('release').addEventListener('click',()=>setForce(0));
+renderSpring('a',157,1);
+refresh();
+</script>
+</body>
+</html>
