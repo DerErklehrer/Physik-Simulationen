@@ -37,6 +37,22 @@ button.primary{color:#fff;background:var(--pink);border-color:var(--pink)}
 .task{margin:.95rem 0 .4rem}
 .note{font-size:.9rem;margin:.5rem 0;color:#435963}
 @media(max-width:520px){main{width:calc(100% - 24px)}nav{margin-bottom:1.05rem}svg{max-height:none}.lead{font-size:1rem}.values>div{padding:.65rem .7rem}.values span{font-size:.83rem}}
+
+.length-toggle{margin:.65rem 0 0}
+.length-toggle label{display:flex;align-items:center;gap:.45rem;margin:0;font-weight:600;cursor:pointer}
+.length-toggle input{width:1.15rem;height:1.15rem;accent-color:var(--pink)}
+.length-legend{font-size:.9rem;color:#435963;margin:.45rem 0 0}
+#length-guide{pointer-events:none}
+#length-guide path,.show-lengths .extension-bracket path{stroke:#94154c;stroke-width:1.6;fill:none}
+#length-guide text{fill:#94154c;font-size:16px;font-weight:700}
+.self-check{margin-top:1.4rem}
+.self-check summary{cursor:pointer;font-weight:700;padding:.75rem .85rem}
+.self-check>summary{font-size:1.12rem;background:#fff;border:1px solid var(--line);border-radius:8px}
+.self-check ol{display:grid;gap:.6rem;list-style-position:inside;margin:.75rem 0 0;padding:0}
+.self-check li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.7rem .85rem}
+.self-check li p{margin:.45rem 0;line-height:1.5}
+.self-check li details{border-top:1px solid var(--line)}
+.self-check li summary{padding:.55rem 0 .1rem;color:var(--pink)}
 </style>
 </head>
 <body>
@@ -66,6 +82,13 @@ button.primary{color:#fff;background:var(--pink);border-color:var(--pink)}
 <circle id="handle" cx="382" cy="176" r="20" fill="#94154c" fill-opacity=".08" stroke="#94154c" stroke-opacity=".65" stroke-width="1.5"/>
 <circle id="joint-a" cx="157" r="4" fill="#243a45" pointer-events="none"/>
 <circle id="joint-b" cx="382" r="4" fill="#94154c" pointer-events="none"/>
+<g id="length-guide" style="display:none" aria-hidden="true">
+  <path d="M92 66h10m-5 0v80m-5 0h10 M317 66h10m-5 0v80m-5 0h10"/>
+  <text x="86" y="112" text-anchor="end">ℓ₀</text>
+  <text x="311" y="112" text-anchor="end">ℓ₀</text>
+  <text id="extension-a" x="86" text-anchor="end">Δℓ</text>
+  <text id="extension-b" x="311" text-anchor="end">Δℓ</text>
+</g>
 </svg>
 <div class="values">
   <div><span>Feder A</span><strong>1 N · 2 cm</strong></div>
@@ -79,10 +102,36 @@ button.primary{color:#fff;background:var(--pink);border-color:var(--pink)}
 <button id="double" class="primary" type="button">Doppelt so stark wie A</button>
 <button id="release" type="button">Loslassen</button>
 </div>
+<div class="length-toggle"><label><input id="show-lengths" type="checkbox" aria-controls="length-guide length-legend"> Längen markieren</label></div>
+<p class="length-legend" id="length-legend" hidden><strong>ℓ₀</strong> ist die ursprüngliche Länge vom Befestigungspunkt bis zur Ruhelinie. <strong>Δℓ</strong> ist die Verlängerung von der Ruhelinie bis zum aktuellen Federende.</p>
 </div>
 </section>
 <p class="task"><strong>Vergleiche.</strong> Was passiert mit der Verlängerung und der Pfeillänge, wenn du doppelt so stark ziehst wie bei A?</p>
 <p class="note">Das Modell zeigt dieselbe Feder im linearen Bereich. Die Skala misst die Verlängerung ab der Ruhelage. Der orange Pfeil zeigt die Zugkraft am Federende.</p>
+<details class="self-check">
+  <summary>Selbstcheck · Drei Aufgaben zur Feder</summary>
+  <ol>
+    <li><strong>Triff die Zielmarke.</strong>
+      <p>Welche Zugkraft verlängert Feder B um 6 cm? Sage den Wert voraus. Stelle ihn dann ein und prüfe ihn an der Skala.</p>
+      <details><summary>Lösung zu Aufgabe 1</summary>
+        <p>Bei <strong>3 N</strong> zeigt die Skala <strong>6 cm</strong> Verlängerung. Das ist die dreifache Verlängerung des Vergleichszustands A.</p>
+      </details>
+    </li>
+    <li><strong>Prüfe die Behauptung.</strong>
+      <p>„Bei doppelter Zugkraft ist die ganze Feder doppelt so lang.“ Nutze die Ruhelinie oder schalte die Längenmarkierung ein. Begründe deine Antwort.</p>
+      <details><summary>Lösung zu Aufgabe 2</summary>
+        <p>Die <strong>Verlängerung</strong> verdoppelt sich. Bei 1 N kommen zur ursprünglichen Länge ℓ₀ genau 2 cm hinzu, bei 2 N genau 4 cm. Die ganze Feder misst dann ℓ₀ + 4 cm.</p>
+      </details>
+    </li>
+    <li><strong>Lies den Kraftpfeil.</strong>
+      <p>Stelle B auf 2 N. Wo liegt der Angriffspunkt? Wohin zeigt der Pfeil? Woran erkennst du den Betrag? Halbiere die Zugkraft und vergleiche.</p>
+      <details><summary>Lösung zu Aufgabe 3</summary>
+        <p>Die Zugkraft greift am <strong>unteren Federende</strong> an und zeigt <strong>nach unten</strong>. Die Pfeillänge steht für den Betrag. Bei 1 N ist der Pfeil halb so lang wie bei 2 N und beginnt weiterhin am unteren Federende. Dieses liegt durch die geringere Verlängerung jetzt etwas höher.</p>
+      </details>
+    </li>
+  </ol>
+</details>
+<!-- Für die nächste Hooke-Stunde vorgemerkt: Messtabelle für tatsächlich gemessene Paare aus Zugkraft und Verlängerung und Diagramm der Messpunkte zur Prüfung der Proportionalität. -->
 </main>
 <script>
 const el = id => document.getElementById(id);
@@ -128,6 +177,11 @@ function renderSpring(key, x, force) {
   const markerX=x-60;
   el('dimension-'+key).innerHTML=force ?
     '<path d="M'+markerX+' '+baseline+'v'+(endY-baseline)+'m-6 0h12m-12 '+(baseline-endY)+'h12" fill="none"/>' : '';
+  const guide = el('dimension-'+key);
+  guide.classList.add('extension-bracket');
+  const extensionLabel = el('extension-'+key);
+  extensionLabel.setAttribute('y',(baseline+endY)/2+5);
+  extensionLabel.style.display = force ? '' : 'none';
   return endY;
 }
 
@@ -172,6 +226,12 @@ for(const eventName of ['pointerup','pointercancel','lostpointercapture']) {
     if(event.pointerId === activePointer) activePointer=null;
   });
 }
+el('show-lengths').addEventListener('change', event => {
+  const visible = event.currentTarget.checked;
+  el('length-guide').style.display = visible ? '' : 'none';
+  el('length-legend').hidden = !visible;
+  figure.classList.toggle('show-lengths', visible);
+});
 input.addEventListener('input',refresh);
 el('equal').addEventListener('click',()=>setForce(1));
 el('double').addEventListener('click',()=>setForce(2));
