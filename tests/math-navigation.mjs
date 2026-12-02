@@ -26,6 +26,12 @@ let count=0;try{for(const [mode,width,height]of [['desktop',1366,900],['mobile',
  await p.locator('.sections a[href="#winkel"]').click();
  await checkTopic('winkel');
  if (!await p.locator('#angle-figure').isVisible()) throw Error('Winkelgrafik fehlt');
+ if (await p.locator('#angle-figure .vector-label use').count() !== 2) throw Error('Pfeile über den Vektorbuchstaben fehlen');
+ await p.getByRole('button', {name:'90°', exact:true}).click();
+ if (await p.locator('#angle').inputValue() !== '90' || await p.locator('#dot-value').innerText() !== '0' || !await p.locator('#right-dot').isVisible()) throw Error('90°-Voreinstellung');
+ await p.getByRole('button', {name:'Zufällige Position', exact:true}).click();
+ const randomAngle = await p.locator('#angle').inputValue();
+ if (randomAngle === '90' || await p.locator('#angle-value').textContent() !== randomAngle+'°' || await p.locator('#right-dot').isVisible()) throw Error('Zufälliger Winkel');
  for(const [angle,dot] of [[0,'12'],[90,'0'],[180,'-12']]){
    await p.locator('#angle').evaluate((input,value)=>{input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}))},angle);
    if(await p.locator('#dot-value').innerText()!==dot)throw Error('Skalarprodukt beim Winkel '+angle);

@@ -33,7 +33,7 @@ p { margin: .55em 0; }
 .sections, .section-steps { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
 .section-steps { margin-top: .45rem; }
 .section-steps[hidden] { display: none; }
-.sections a, .section-steps button, .exam-link {
+.sections a, .section-steps button, .exam-link, .angle-presets button {
   background: #fff;
   color: var(--accent);
   border: 1px solid var(--line);
@@ -43,7 +43,7 @@ p { margin: .55em 0; }
   font-size: .9rem;
   text-decoration: none;
 }
-.sections a:hover, .section-steps button:enabled:hover, .exam-link:hover { border-color: var(--accent); text-decoration: underline; }
+.sections a:hover, .section-steps button:enabled:hover, .exam-link:hover, .angle-presets button:hover { border-color: var(--accent); text-decoration: underline; }
 .sections a[aria-current="page"] { color: #fff; background: var(--accent); border-color: var(--accent); }
 .section-steps button:enabled { cursor: pointer; }
 .section-steps button:disabled { color: #626d77; background: transparent; }
@@ -59,7 +59,11 @@ summary { color: var(--accent); font-weight: 650; cursor: pointer; min-height: 1
 input[type=range] { width: min(100%, 28rem); height: 1.7rem; margin: 0; accent-color: var(--accent); display: block; }
 svg { display: block; width: 100%; height: auto; }
 svg text { font-family: system-ui, Arial, sans-serif; }
-#angle-figure { max-width: 28rem; }
+.angle-presets { display: flex; flex-wrap: wrap; gap: .45rem; margin: .4rem 0 .65rem; }
+.angle-presets button { min-height: 44px; cursor: pointer; }
+#angle-figure { max-width: 23rem; }
+.vector-label text { fill: currentColor; text-anchor: middle; font-size: 19px; font-style: italic; }
+.vector-label use { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .angle-arc { fill: none; stroke: #784c00; stroke-width: 1.8; }
 .angle-text { fill: #784c00; font-size: 13px; }
 .readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .65rem; }

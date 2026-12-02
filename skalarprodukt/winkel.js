@@ -24,7 +24,7 @@ function drawAngle() {
   const radians = degrees * Math.PI / 180;
   const [endX, endY] = pointOnArc(96, radians);
   setPosition(vector, [endX, endY], 'x2', 'y2');
-  setPosition(vectorLabel, [endX, endY - 9]);
+  vectorLabel.setAttribute('transform', `translate(${endX} ${endY - 9})`);
 
   const radius = 31;
   const [arcX, arcY] = pointOnArc(radius, radians);
@@ -45,5 +45,16 @@ function drawAngle() {
   else angleKind.textContent = 'entgegengesetzt gerichtet';
 }
 
+function setAngle(degrees) {
+  angle.value = String(degrees);
+  drawAngle();
+}
+
 angle.addEventListener('input', drawAngle);
+document.getElementById('angle-right').addEventListener('click', () => setAngle(90));
+document.getElementById('angle-random').addEventListener('click', () => {
+  const availableAngles = Array.from({length: 181}, (_, degrees) => degrees)
+    .filter(degrees => degrees !== 90 && degrees !== angle.valueAsNumber);
+  setAngle(availableAngles[Math.floor(Math.random() * availableAngles.length)]);
+});
 drawAngle();
