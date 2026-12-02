@@ -38,7 +38,7 @@ let count=0;try{for(const [mode,width,height]of [['desktop',1366,900],['mobile',
  await p.goto(base+'/skalarprodukt/#ueben');
  await checkTopic('ueben');
  if (!await p.getByRole('button', {name:'Weiter', exact:true}).isDisabled()) throw Error('Ende der Lernseite');
- await p.getByRole('link', {name:'Prüfungen', exact:true}).click();
+ await p.getByRole('link', {name:'Abschlussprüfungen', exact:true}).click();
  await ready();
  const examList = p.url();
  if (!examList.endsWith('/skalarprodukt/pruefungen/')) throw Error('Prüfungsübersicht');
