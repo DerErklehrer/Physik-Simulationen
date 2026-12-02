@@ -12,10 +12,32 @@ let count=0;try{for(const [mode,width,height]of [['desktop',1366,900],['mobile',
  await p.locator('a.card[href="../../mathematik-10/"]').click();if(await p.locator('.grid a.card').count()!==11)throw Error('Trigonometrie unvollständig');await shot('trigonometrie');
  await p.locator('a.card[href="../skalarprodukt/"]').click();
  if(!p.url().endsWith('/skalarprodukt/'))throw Error('Lernseite Skalarprodukt');
+ const checkTopic = async id => {
+   const visible = await p.locator('main > section:visible').evaluateAll(sections => sections.map(section => section.id));
+   const active = await p.locator('.sections [aria-current="page"]').getAttribute('href');
+   if (visible.join() !== id || active !== '#' + id) throw Error('Einzelansicht: ' + id);
+   await ready();
+ };
+ await checkTopic('berechnen');
+ await p.getByRole('button', {name:'Weiter', exact:true}).click();
+ await checkTopic('orthogonalitaet');
+ await p.getByRole('button', {name:'Zurück', exact:true}).click();
+ await checkTopic('berechnen');
+ await p.locator('.sections a[href="#winkel"]').click();
+ await checkTopic('winkel');
+ if (!await p.locator('#angle-figure').isVisible()) throw Error('Winkelgrafik fehlt');
  for(const [angle,dot] of [[0,'12'],[90,'0'],[180,'-12']]){
    await p.locator('#angle').evaluate((input,value)=>{input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}))},angle);
    if(await p.locator('#dot-value').innerText()!==dot)throw Error('Skalarprodukt beim Winkel '+angle);
  }
+ await p.getByRole('button', {name:'Weiter', exact:true}).click();
+ await checkTopic('abstand');
+ if (!await p.locator('#abstand figure svg').isVisible()) throw Error('Abstandsgrafik fehlt');
+ await p.goBack();
+ await checkTopic('winkel');
+ await p.goto(base+'/skalarprodukt/#ueben');
+ await checkTopic('ueben');
+ if (!await p.getByRole('button', {name:'Weiter', exact:true}).isDisabled()) throw Error('Ende der Lernseite');
  await p.locator('[data-math-navigation] a').click();
  await p.locator('a.card[href="../sinussatz/"]').click();await p.locator('[data-math-navigation] a').click();if(!p.url().endsWith('/mathematik-10/'))throw Error('Rücklink Trigonometrie');
  await p.getByRole('link',{name:'Mathematik 10 I',exact:true}).click();await p.locator('a.card[href="../../abschlusspruefung/"]').click();if(await p.locator('a.card').count()!==7)throw Error('Prüfungsjahrgänge oder Nachtermine fehlen');for(const year of[2024,2025])if(await p.locator('a.card[href="'+year+'/nachtermin/"]').count()!==1)throw Error('Nachtermin fehlt '+year);await shot('abschlusspruefungen');
