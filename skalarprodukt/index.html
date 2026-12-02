@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Skalarprodukt · Mathematik 10 I · Der ErkLehrer</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script defer src="abschnitte.js"></script>
   <noscript><style>main > section[hidden] { display: block; }</style></noscript>
   <script>window.MathJax = {tex: {inlineMath: [['\\(', '\\)']]}};</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-  <script defer src="winkel.js?v=2"></script>
+  <script defer src="winkel.js?v=3"></script>
 </head>
 <body>
   <header class="brand"><div>Der <b>Erk</b>Lehrer<span>.</span></div></header>
@@ -79,15 +79,15 @@
         <svg id="angle-figure" viewBox="44 -14 272 166" role="img" aria-labelledby="angle-title">
           <title id="angle-title">Vektoren u und v mit gemeinsamem Anfangspunkt und Winkel φ</title>
           <defs>
-            <marker id="arrow-u" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#263544"/></marker>
-            <marker id="arrow-v" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#a22155"/></marker>
-            <path id="vector-label-arrow" d="M-9 -17H9 M5 -20L9 -17L5 -14"/>
+            <path id="vector-label-arrow" d="M-7 -16H7 M3.5 -18.5L7 -16L3.5 -13.5"/>
           </defs>
           <path id="angle-arc" d="M211 115 A31 31 0 0 0 195.5 88.15" class="angle-arc"/>
           <circle id="right-dot" r="2" fill="#784c00" visibility="hidden"/>
           <text id="angle-label" x="218" y="95" class="angle-text" text-anchor="middle">φ</text>
-          <line id="vector-v" x1="180" y1="115" x2="228" y2="31.86" stroke="#a22155" stroke-width="4" marker-end="url(#arrow-v)"/>
-          <line x1="180" y1="115" x2="252" y2="115" stroke="#263544" stroke-width="3" marker-end="url(#arrow-u)"/>
+          <g transform="translate(180 115)">
+            <path id="vector-v" d="M0 -.9 H88 V-2.7 L96 0 L88 2.7 V.9 H0 Z" fill="#a22155" transform="rotate(-60)"/>
+            <path d="M0 -.8 H64 V-2.5 L72 0 L64 2.5 V.8 H0 Z" fill="#263544"/>
+          </g>
           <g id="v-label" class="vector-label" transform="translate(228 22.86)" color="#841744">
             <use href="#vector-label-arrow"/>
             <text>v</text>

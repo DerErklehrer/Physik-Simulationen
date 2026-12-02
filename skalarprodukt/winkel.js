@@ -23,7 +23,7 @@ function drawAngle() {
   const degrees = angle.valueAsNumber;
   const radians = degrees * Math.PI / 180;
   const [endX, endY] = pointOnArc(96, radians);
-  setPosition(vector, [endX, endY], 'x2', 'y2');
+  vector.setAttribute('transform', `rotate(${-degrees})`);
   vectorLabel.setAttribute('transform', `translate(${endX} ${endY - 9})`);
 
   const radius = 31;

@@ -62,8 +62,8 @@ svg text { font-family: system-ui, Arial, sans-serif; }
 .angle-presets { display: flex; flex-wrap: wrap; gap: .45rem; margin: .4rem 0 .65rem; }
 .angle-presets button { min-height: 44px; cursor: pointer; }
 #angle-figure { max-width: 23rem; }
-.vector-label text { fill: currentColor; text-anchor: middle; font-size: 19px; font-style: italic; }
-.vector-label use { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.vector-label text { fill: currentColor; text-anchor: middle; font-size: 18px; font-style: italic; }
+.vector-label use { fill: none; stroke: currentColor; stroke-width: 1.05; stroke-linecap: round; stroke-linejoin: round; }
 .angle-arc { fill: none; stroke: #784c00; stroke-width: 1.8; }
 .angle-text { fill: #784c00; font-size: 13px; }
 .readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .65rem; }
