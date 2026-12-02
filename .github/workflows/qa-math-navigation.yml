@@ -15,6 +15,7 @@ on:
       - 'tangens-steigung/index.html'
       - 'trigonometrische-gleichungen/index.html'
       - 'trigonometrie/index.html'
+      - 'skalarprodukt/**'
       - 'tests/math-navigation.mjs'
       - '.github/workflows/qa-math-navigation.yml'
   workflow_dispatch:

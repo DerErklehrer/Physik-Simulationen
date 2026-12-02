@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skalarprodukt · Mathematik 10 I · Der ErkLehrer</title>
+  <link rel="stylesheet" href="style.css">
+  <script>window.MathJax = {tex: {inlineMath: [['\\(', '\\)']]}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <script defer src="winkel.js"></script>
+</head>
+<body>
+  <header class="brand"><div>Der <b>Erk</b>Lehrer<span>.</span></div></header>
+  <main>
+    <nav data-math-navigation aria-label="Zur Themenübersicht"><a href="../mathematik-10/">← Mathematik 10 I · Trigonometrie</a></nav>
+    <div class="intro">
+      <div>
+        <h1>Skalarprodukt</h1>
+        <p>Wie erkennst du allein an den Koordinaten, ob zwei Richtungen einen rechten Winkel bilden? Das Skalarprodukt hilft dir, senkrechte Richtungen zu erkennen, Winkel zu bestimmen und den kürzesten Abstand zu finden.</p>
+      </div>
+      <img src="../assets/logos/mathe-10.png" alt="" width="100">
+    </div>
+    <nav class="sections" aria-label="Abschnitte">
+      <a href="#berechnen">Berechnen</a><a href="#orthogonalitaet">Orthogonalität</a>
+      <a href="#winkel">Winkel</a><a href="#abstand">Abstand</a><a href="#ueben">Üben</a>
+    </nav>
+
+    <section id="berechnen">
+      <h2>Das Skalarprodukt berechnen</h2>
+      <p>Multipliziere die beiden \(x\)-Koordinaten und die beiden \(y\)-Koordinaten. Addiere die Produkte. Das Ergebnis ist eine Zahl (ein Skalar).</p>
+      <div class="rule">\[\binom{x_u}{y_u}\odot\binom{x_v}{y_v}=x_u\cdot x_v+y_u\cdot y_v\]</div>
+      <p>Beispiel mit \(\vec u=\binom{2}{1}\) und \(\vec v=\binom{1}{2}\)</p>
+      <p class="equation">\(\vec u\odot\vec v=2\cdot1+1\cdot2=4\)</p>
+    </section>
+
+    <section id="orthogonalitaet">
+      <h2>Orthogonalität prüfen</h2>
+      <p>Zwei Vektoren mit einem Betrag größer als null stehen genau dann senkrecht aufeinander, wenn ihr Skalarprodukt null ist.</p>
+      <div class="rule">\[\vec u\perp\vec v\quad\Longleftrightarrow\quad\vec u\odot\vec v=0\]</div>
+      <p>Beispiel mit \(\vec u=\binom{2}{1}\) und \(\vec v=\binom{-1}{2}\)</p>
+      <p class="equation">\(\vec u\odot\vec v=2\cdot(-1)+1\cdot2=0\)</p>
+      <p>Die beiden Vektoren stehen senkrecht aufeinander.</p>
+    </section>
+
+    <section id="winkel">
+      <h2>Den Winkel zwischen zwei Vektoren bestimmen</h2>
+      <p>Berechne zuerst das Skalarprodukt und beide Vektorbeträge. Teile dann das Skalarprodukt durch das Produkt der Beträge und bestimme daraus den Winkel \(\varphi\).</p>
+      <div class="rule">\[\cos\varphi=\frac{\vec u\odot\vec v}{|\vec u|\cdot|\vec v|}\]</div>
+      <p>Für einen Winkel müssen beide Vektoren einen Betrag größer als null haben. Das Winkelmaß liegt zwischen \(0^\circ\) und \(180^\circ\). Verwende am Taschenrechner den Gradmodus (DEG) und die Taste \(\cos^{-1}\).</p>
+      <details>
+        <summary>Rechenbeispiel anzeigen</summary>
+        <p>Für \(\vec u=\binom{2}{1}\) und \(\vec v=\binom{1}{2}\) ergibt sich \(\vec u\odot\vec v=4\).</p>
+        <p class="equation">\(\displaystyle |\vec u|=\sqrt{2^2+1^2}=\sqrt 5\)</p><p class="equation">\(\displaystyle |\vec v|=\sqrt{1^2+2^2}=\sqrt 5\)</p>
+        <p class="equation">\(\displaystyle \cos\varphi=\frac{4}{\sqrt 5\cdot\sqrt 5}=\frac45\)</p><p class="equation">\(\displaystyle\varphi\approx36{,}87^\circ\)</p>
+      </details>
+
+      <div class="explore">
+        <h3>Was verrät das Vorzeichen?</h3>
+        <p>Die beiden Vektoren behalten ihre Beträge 3 und 4. Verändere den Winkel und beobachte das Skalarprodukt. Hier gilt \(\vec u\odot\vec v=12\cdot\cos\varphi\).</p>
+        <label for="angle">Winkel φ <output id="angle-value" for="angle">60°</output></label>
+        <input id="angle" type="range" min="0" max="180" value="60" aria-valuetext="60 Grad">
+        <svg id="angle-figure" viewBox="0 0 360 152" role="img" aria-labelledby="angle-title">
+          <title id="angle-title">Zwei Vektoren mit gemeinsamem Anfangspunkt und Winkel φ</title>
+          <defs>
+            <marker id="arrow-u" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#263544"/></marker>
+            <marker id="arrow-v" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#a22155"/></marker>
+          </defs>
+          <path id="angle-arc" d="M211 115 A31 31 0 0 0 195.5 88.15" class="angle-arc"/>
+          <circle id="right-dot" r="2" fill="#784c00" visibility="hidden"/>
+          <text id="angle-label" x="218" y="95" class="angle-text" text-anchor="middle">φ</text>
+          <line id="vector-v" x1="180" y1="115" x2="228" y2="31.86" stroke="#a22155" stroke-width="4" marker-end="url(#arrow-v)"/>
+          <line x1="180" y1="115" x2="252" y2="115" stroke="#263544" stroke-width="3" marker-end="url(#arrow-u)"/>
+          <text id="v-label" x="228" y="23" text-anchor="middle" fill="#841744">v⃗</text>
+          <text x="252" y="139" text-anchor="middle">u⃗</text>
+        </svg>
+        <p class="readout"><span>Skalarprodukt \(\vec u\odot\vec v\)</span> <strong id="dot-value">6</strong><span id="angle-kind">spitzer Winkel</span></p>
+        <p>Positiv bei \(0^\circ\le\varphi&lt;90^\circ\), null bei \(90^\circ\), negativ bei \(90^\circ&lt;\varphi\le180^\circ\).</p>
+      </div>
+    </section>
+
+    <section id="abstand">
+      <h2>Abstand eines Punkts von einer Geraden oder Strecke</h2>
+      <p>Die kürzeste Verbindung von einem Punkt \(P\) zu einer Geraden \(g\) führt senkrecht zur Geraden. Ihr Endpunkt auf \(g\) heißt <strong>Lotfußpunkt \(F\)</strong>.</p>
+      <div class="distance-example">
+        <div>
+          <h3>Beispiel</h3>
+          <p>Gegeben sind \(P(1|4)\) und \(g\colon y=\frac12 x+1\) durch \(A(0|1)\) und \(B(4|3)\).</p>
+          <ol class="steps">
+            <li><strong>Punkt auf der Geraden ansetzen.</strong> \(F\left(x\middle|\frac12 x+1\right)\)</li>
+            <li><strong>Orthogonalität als Gleichung nutzen.</strong> Ein Richtungsvektor von \(g\) ist \(\vec u=\binom{2}{1}\).
+              <div class="equation">\(\displaystyle\overrightarrow{PF}=\binom{x-1}{\frac12 x-3}\)</div>
+              <div class="equation">\(\vec u\odot\overrightarrow{PF}=0\)</div>
+              <div class="equation">\(\displaystyle 2(x-1)+\frac12 x-3=0\)</div>
+              <div class="equation">\(\displaystyle\frac52 x=5\)</div>
+            </li>
+            <li><strong>Fußpunkt und Abstand bestimmen.</strong> Aus \(x=2\) folgt \(F(2|2)\).
+              <div class="equation">\(d(P,g)=|\overline{PF}|\)</div>
+              <div class="equation">\(|\overline{PF}|=\sqrt{1^2+(-2)^2}\,\mathrm{LE}\)</div>
+              <div class="equation">\(|\overline{PF}|=\sqrt5\,\mathrm{LE}\approx2{,}24\,\mathrm{LE}\)</div>
+            </li>
+          </ol>
+        </div>
+        <figure>
+          <svg viewBox="0 0 300 230" role="img" aria-labelledby="distance-title">
+            <title id="distance-title">P liegt oberhalb der Geraden g. Das Lot von P trifft g im Punkt F zwischen A und B.</title>
+            <defs><pattern id="grid" width="40" height="40" x="48" y="37" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#e0e6eb"/></pattern></defs>
+            <rect x="14" y="17" width="272" height="199" rx="8" fill="#f7f9fc"/>
+            <rect x="16" y="18" width="268" height="196" fill="url(#grid)"/>
+            <path d="M17 197H280m-7-4 7 4-7 4 M48 215V21m-4 7 4-7 4 7" fill="none" stroke="#657585"/>
+            <path d="M16 173L280 41" fill="none" stroke="#657585" stroke-dasharray="5 4"/>
+            <path d="M48 157L208 77" fill="none" stroke="#263544" stroke-width="3"/>
+            <path d="M88 37L128 117" fill="none" stroke="#a22155" stroke-width="3"/>
+            <path d="M121.74 104.48 A14 14 0 0 1 140.52 110.74" class="angle-arc"/>
+            <circle cx="130.21" cy="110.36" r="1.8" fill="#784c00"/>
+            <g fill="#263544"><circle cx="48" cy="157" r="3.5"/><circle cx="208" cy="77" r="3.5"/><circle cx="128" cy="117" r="3.5"/></g>
+            <circle cx="88" cy="37" r="3.5" fill="#a22155"/>
+            <g font-size="15"><text x="53" y="178">A</text><text x="210" y="98">B</text><text x="132" y="137">F</text><text x="76" y="31">P</text><text x="264" y="40">g</text><text x="268" y="190">x</text><text x="32" y="33">y</text><text x="32" y="212">O</text></g>
+          </svg>
+        </figure>
+      </div>
+      <details>
+        <summary>Was ändert sich bei einer Strecke?</summary>
+        <p>Bestimme zuerst den Lotfußpunkt auf der <strong>Geraden durch die Endpunkte</strong>. Liegt \(F\) auf der Strecke, ist \(\lvert\overline{PF}\rvert\) auch der Abstand zur Strecke. Liegt \(F\) außerhalb, nimm die Entfernung zum näheren Endpunkt.</p>
+        <p>Hier liegt \(F(2|2)\) zwischen \(A\) und \(B\). Für die kürzere Strecke \(\overline{AC}\) mit \(C(1|1{,}5)\) liegt derselbe Fußpunkt außerhalb. Vergleiche die Entfernungen zu den Endpunkten.</p>
+        <p class="equation">\(\lvert\overline{PA}\rvert=\sqrt{1^2+(-3)^2}\,\mathrm{LE}\)</p>
+        <p class="equation">\(\lvert\overline{PA}\rvert=\sqrt{10}\,\mathrm{LE}\)</p>
+        <p class="equation">\(\lvert\overline{PC}\rvert=|1{,}5-4|\,\mathrm{LE}\)</p>
+        <p class="equation">\(\lvert\overline{PC}\rvert=2{,}5\,\mathrm{LE}\)</p>
+        <p>\(C\) ist der nähere Endpunkt. Der Abstand von \(P\) zur Strecke \(\overline{AC}\) beträgt \(2{,}5\,\mathrm{LE}\).</p>
+      </details>
+      <details>
+        <summary>Sonderfälle beim Lotfußpunkt</summary>
+        <p>Liegt \(P\) bereits auf \(g\), ist \(F=P\) und der Abstand zur Geraden beträgt null. Bei einer senkrechten Geraden \(x=c\) kannst du den Fußpunkt direkt ablesen. Er hat die \(x\)-Koordinate \(c\) und dieselbe \(y\)-Koordinate wie \(P\).</p>
+      </details>
+    </section>
+
+    <section id="ueben">
+      <h2>Kurzer Selbstcheck</h2>
+      <div class="practice">
+        <h3>1. Berechnen und deuten</h3>
+        <p>Berechne \(\binom{3}{2}\odot\binom{-2}{3}\). Was folgt für den Winkel?</p>
+        <details><summary>Lösung anzeigen</summary>
+          <p>\(3\cdot(-2)+2\cdot3=-6+6=0\). Die beiden von null verschiedenen Vektoren schließen einen rechten Winkel ein.</p>
+        </details>
+
+        <h3>2. Winkel berechnen</h3>
+        <p>Bestimme den Winkel zwischen \(\vec u=\binom{3}{0}\) und \(\vec v=\binom{-2}{2}\).</p>
+        <details><summary>Lösung anzeigen</summary>
+          <p>\(\vec u\odot\vec v=3\cdot(-2)+0\cdot2=-6\), \(\lvert\vec u\rvert=3\) und \(\lvert\vec v\rvert=\sqrt8=2\sqrt2\).</p>
+          <p class="equation">\(\displaystyle\cos\varphi=\frac{-6}{3\cdot2\sqrt2}=-\frac{\sqrt2}{2}\)</p>
+          <p>\(\varphi=135^\circ\)</p>
+        </details>
+
+        <h3>3. Abstand berechnen</h3>
+        <p>Bestimme den Abstand von \(Q(2|5)\) zur Geraden \(g\colon y=x+1\).</p>
+        <details><summary>Lösung anzeigen</summary>
+          <p>Setze \(F(x|x+1)\) an. \(\vec u=\binom{1}{1}\) ist ein Richtungsvektor von \(g\).</p>
+          <p class="equation">\(\vec u\odot\overrightarrow{QF}=0\)</p>
+          <p class="equation">\((x-2)+(x-4)=0\), also \(x=3\)</p>
+          <p>Damit gilt \(F(3|4)\) und \(d(Q,g)=\lvert\overline{QF}\rvert\).</p>
+          <p class="equation">\(\lvert\overline{QF}\rvert=\sqrt{1^2+(-1)^2}\,\mathrm{LE}\)</p>
+          <p class="equation">\(\lvert\overline{QF}\rvert=\sqrt2\,\mathrm{LE}\approx1{,}41\,\mathrm{LE}\).</p>
+        </details>
+
+        <h3>4. Einen Punkt mit vorgegebener Eigenschaft finden</h3>
+        <p>Gegeben sind \(A(0|1)\), \(B(4|3)\) und \(D(t|5)\). Bestimme \(t\) so, dass bei \(A\) ein rechter Winkel entsteht, also \(\sphericalangle BAD=90^\circ\).</p>
+        <details><summary>Lösung anzeigen</summary>
+          <p>\(\overrightarrow{AB}=\binom{4}{2}\) und \(\overrightarrow{AD}=\binom{t}{4}\). Setze das Skalarprodukt gleich null.</p>
+          <p>\(4t+2\cdot4=0\quad\Rightarrow\quad t=-2\). Der gesuchte Punkt ist \(D(-2|5)\).</p>
+        </details>
+      </div>
+    </section>
+    <footer>
+      <p>Prüfungsanwendung <a href="../abschlusspruefung/2023/haupttermin/a1.html">2023 A1 · Rechten Winkel im Parallelogramm prüfen</a></p>
+      <p><a href="https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/10/mathematik/wpfg1">LehrplanPLUS · Lernbereich 1</a> · <a href="https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Mathematik/Formelsammlung_Realschule/datenblaetter_rs_2021_10_18.pdf#page=7">ISB-Merkhilfe · Geometrie im Koordinatensystem</a></p>
+    </footer>
+  </main>
+</body>
+</html>
