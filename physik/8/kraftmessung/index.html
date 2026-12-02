@@ -61,7 +61,7 @@ button.primary{color:#fff;background:var(--pink);border-color:var(--pink)}
 <h1>Kräfte messen</h1>
 <p class="lead">Zieh am Federende oder ändere die Zugkraft mit dem Regler.</p>
 <section aria-label="Federvergleich">
-<svg id="figure" viewBox="0 0 560 365" role="img" aria-labelledby="figure-title figure-desc">
+<svg id="figure" class="show-lengths" viewBox="0 0 560 365" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">Zwei Zustände derselben Spiralfeder</title>
 <desc id="figure-desc">Links ist der Vergleichszustand mit einem Newton. Rechts ändern sich Verlängerung und Kraftpfeil mit der eingestellten Zugkraft. Die gestrichelte Ruhelinie liegt bei beiden Federn auf gleicher Höhe.</desc>
 <defs><marker id="tip" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12 Z" fill="#96501b"/></marker></defs>
@@ -82,7 +82,7 @@ button.primary{color:#fff;background:var(--pink);border-color:var(--pink)}
 <circle id="handle" cx="382" cy="176" r="20" fill="#94154c" fill-opacity=".08" stroke="#94154c" stroke-opacity=".65" stroke-width="1.5"/>
 <circle id="joint-a" cx="157" r="4" fill="#243a45" pointer-events="none"/>
 <circle id="joint-b" cx="382" r="4" fill="#94154c" pointer-events="none"/>
-<g id="length-guide" style="display:none" aria-hidden="true">
+<g id="length-guide" aria-hidden="true">
   <path d="M92 66h10m-5 0v80m-5 0h10 M317 66h10m-5 0v80m-5 0h10"/>
   <text x="86" y="112" text-anchor="end">ℓ₀</text>
   <text x="311" y="112" text-anchor="end">ℓ₀</text>
@@ -96,14 +96,14 @@ button.primary{color:#fff;background:var(--pink);border-color:var(--pink)}
 </div>
 <div class="controls">
 <label for="force">Zugkraft an Feder B</label>
-<input id="force" type="range" min="0" max="4" step="0.5" value="1">
+<input id="force" type="range" min="0" max="4" step="any" value="1">
 <div class="buttons">
 <button id="equal" type="button">Wie bei A</button>
 <button id="double" class="primary" type="button">Doppelt so stark wie A</button>
 <button id="release" type="button">Loslassen</button>
 </div>
-<div class="length-toggle"><label><input id="show-lengths" type="checkbox" aria-controls="length-guide length-legend"> Längen markieren</label></div>
-<p class="length-legend" id="length-legend" hidden><strong>ℓ₀</strong> ist die ursprüngliche Länge vom Befestigungspunkt bis zur Ruhelinie. <strong>Δℓ</strong> ist die Verlängerung von der Ruhelinie bis zum aktuellen Federende.</p>
+<div class="length-toggle"><label><input id="show-lengths" type="checkbox" checked aria-controls="length-guide length-legend"> Längen markieren</label></div>
+<p class="length-legend" id="length-legend"><strong>ℓ₀</strong> ist die ursprüngliche Länge vom Befestigungspunkt bis zur Ruhelinie. <strong>Δℓ</strong> ist die Verlängerung von der Ruhelinie bis zum aktuellen Federende.</p>
 </div>
 </section>
 <p class="task"><strong>Vergleiche.</strong> Was passiert mit der Verlängerung und der Pfeillänge, wenn du doppelt so stark ziehst wie bei A?</p>
@@ -118,7 +118,7 @@ button.primary{color:#fff;background:var(--pink);border-color:var(--pink)}
       </details>
     </li>
     <li><strong>Prüfe die Behauptung.</strong>
-      <p>„Bei doppelter Zugkraft ist die ganze Feder doppelt so lang.“ Nutze die Ruhelinie oder schalte die Längenmarkierung ein. Begründe deine Antwort.</p>
+      <p>„Bei doppelter Zugkraft ist die ganze Feder doppelt so lang.“ Nutze die Ruhelinie oder die Längenmarkierung. Begründe deine Antwort.</p>
       <details><summary>Lösung zu Aufgabe 2</summary>
         <p>Die <strong>Verlängerung</strong> verdoppelt sich. Bei 1 N kommen zur ursprünglichen Länge ℓ₀ genau 2 cm hinzu, bei 2 N genau 4 cm. Die ganze Feder misst dann ℓ₀ + 4 cm.</p>
       </details>
@@ -141,7 +141,7 @@ const baseline = 146;
 const cmStep = 12;
 const cmPerNewton = 2;
 const arrowPerNewton = 24;
-const formatter = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 });
+const formatter = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
 const number = value => formatter.format(value);
 
 el('ruler').innerHTML = '<text x="489" y="122" class="small">cm</text>' +
@@ -195,7 +195,7 @@ function refresh() {
 }
 
 function setForce(value) {
-  input.value=String(Math.max(0,Math.min(4,Math.round(value*2)/2)));
+  input.value=String(Math.max(Number(input.min),Math.min(Number(input.max),value)));
   refresh();
 }
 
@@ -226,17 +226,20 @@ for(const eventName of ['pointerup','pointercancel','lostpointercapture']) {
     if(event.pointerId === activePointer) activePointer=null;
   });
 }
-el('show-lengths').addEventListener('change', event => {
-  const visible = event.currentTarget.checked;
+const lengthToggle = el('show-lengths');
+function updateLengthVisibility() {
+  const visible = lengthToggle.checked;
   el('length-guide').style.display = visible ? '' : 'none';
   el('length-legend').hidden = !visible;
   figure.classList.toggle('show-lengths', visible);
-});
+}
+lengthToggle.addEventListener('change', updateLengthVisibility);
 input.addEventListener('input',refresh);
 el('equal').addEventListener('click',()=>setForce(1));
 el('double').addEventListener('click',()=>setForce(2));
 el('release').addEventListener('click',()=>setForce(0));
 renderSpring('a',157,1);
+updateLengthVisibility();
 refresh();
 </script>
 </body>
