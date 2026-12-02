@@ -28,7 +28,7 @@ const sections={
 ['Punkt C₂ bestimmen und zeichnen','C₂ = A + AC₂ ≈ (−3,76 | 6,94). Zeichnen Sie A, B, C₁ und C₂ ein und verbinden Sie jeweils A–B–Cₙ–A. Beide Dreiecke können gemeinsam eingeblendet werden.']]},
 'B 4.2':{text:"Das Dreieck ABC₃ ist rechtwinklig mit der Hypotenuse BC₃. Berechnen Sie den zugehörigen Wert von φ.",presets:[98.21],steps:[
 ['Rechten Winkel lokalisieren','BC₃ ist die Hypotenuse. Daher liegt der rechte Winkel bei A: AB steht senkrecht auf AC₃.'],
-['Bedingung formulieren','Für senkrechte Vektoren gilt: AB · AC₃ = 0 (Skalarprodukt).'],
+['Bedingung formulieren','Für senkrechte Vektoren gilt: AB ⊙ AC₃ = 0 (Skalarprodukt).'],
 ['Vektoren einsetzen','5·(2 + 4·cos φ) + (−1)·(7 − cos φ) = 0.'],
 ['Ausmultiplizieren','10 + 20·cos φ − 7 + cos φ = 0, also 3 + 21·cos φ = 0.'],
 ['Nach φ auflösen','cos φ = −1/7; damit φ = arccos(−1/7) ≈ 98,21°. Dies stimmt mit dem offiziellen Lösungsmuster überein. Alternativ ist die Rechtwinkligkeit über den Satz des Pythagoras prüfbar: |AB|² + |AC₃|² = |BC₃|².']]},
@@ -95,8 +95,8 @@ const examSteps={
 ],
 'B 4.2':[
 ['Rechten Winkel lokalisieren','Da die Hypotenuse die Seite '+M(segment('BC3'))+' ist, liegt der rechte Winkel bei A. Somit stehen die Vektoren '+M(vec('B'))+' und '+M(vec('3'))+' senkrecht aufeinander.'],
-['Skalarprodukt als Bedingung',eqBlock(vec('B')+mo('·')+vec('3')+mo('=')+mn('0'))+'Das Skalarprodukt zweier senkrechter Vektoren ist null.'],
-['Komponenten einsetzen',eqBlock(coordExpr('5','−1')+mo('·')+coordExpr('2 + 4 · cos φ','7 − cos φ')+mo('=')+mn('0'))+eqBlock(mn('5')+mo('·')+mo('(')+mn('2')+mo('+')+mn('4')+mo('·')+mi('cos φ')+mo(')')+mo('−')+mo('(')+mn('7')+mo('−')+mi('cos φ')+mo(')')+mo('=')+mn('0'))],
+['Skalarprodukt als Bedingung',eqBlock(vec('B')+mo('⊙')+vec('3')+mo('=')+mn('0'))+'Das Skalarprodukt zweier senkrechter Vektoren ist null.'],
+['Komponenten einsetzen',eqBlock(coordExpr('5','−1')+mo('⊙')+coordExpr('2 + 4 · cos φ','7 − cos φ')+mo('=')+mn('0'))+eqBlock(mn('5')+mo('·')+mo('(')+mn('2')+mo('+')+mn('4')+mo('·')+mi('cos φ')+mo(')')+mo('−')+mo('(')+mn('7')+mo('−')+mi('cos φ')+mo(')')+mo('=')+mn('0'))],
 ['Gleichung vereinfachen',eqBlock(mn('10')+mo('+')+mn('20')+mo('·')+mi('cos φ')+mo('−')+mn('7')+mo('+')+mi('cos φ')+mo('=')+mn('0'))+eqBlock(mn('3')+mo('+')+mn('21')+mo('·')+mi('cos φ')+mo('=')+mn('0'))],
 ['Winkel berechnen',eqBlock(mi('cos φ')+mo('=')+'<mfrac><mrow><mo>−</mo><mn>1</mn></mrow><mn>7</mn></mfrac>')+eqBlock(mi('φ')+mo('=')+mi('arccos')+mo('(')+'<mfrac><mrow><mo>−</mo><mn>1</mn></mrow><mn>7</mn></mfrac>'+mo(')')+mo('≈')+mn('98,21°'))+'Im vorgegebenen Winkelintervall ist das die einzige Lösung. Alternativ lässt sich der rechte Winkel mit dem Satz des Pythagoras nachweisen; das Skalarprodukt ist hier der kürzere Rechenweg.']
 ],

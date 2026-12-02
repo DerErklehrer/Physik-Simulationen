@@ -100,7 +100,7 @@ const tasks=[
    ],
    [
     "Richtungsvektor und Skalarprodukt",
-    "Ein Richtungsvektor von g ist \\(\\begin{pmatrix}1\\\\0{,}5\\end{pmatrix}\\). Für die Senkrechte gilt: \\[\\begin{pmatrix}x+3\\\\0{,}5x+7\\end{pmatrix}\\cdot\\begin{pmatrix}1\\\\0{,}5\\end{pmatrix}=0.\\]"
+    "Ein Richtungsvektor von g ist \\(\\begin{pmatrix}1\\\\0{,}5\\end{pmatrix}\\). Für die Senkrechte gilt: \\[\\begin{pmatrix}x+3\\\\0{,}5x+7\\end{pmatrix}\\odot\\begin{pmatrix}1\\\\0{,}5\\end{pmatrix}=0.\\]"
    ],
    [
     "Ausmultiplizieren",
@@ -256,6 +256,8 @@ $('plotOverview').onclick=()=>{
 $('prev').onclick=()=>{preciseX=null;const old=step;step=Math.max(0,step-1);if(part===2&&old===3&&step===2){$('slider').value=previousX;$('fixed3').checked=false}if((part===3&&old===3&&step===2)||(part===4&&old===2&&step===1)){$('slider').value=previousX;$('fixed0').checked=false}render()};
 $('next').onclick=()=>{const old=step;step=Math.min(tasks[part].steps.length-1,step+1);if(part===2&&old===2&&step===3){previousX=Number($('slider').value);$('slider').value=.1;$('fixed3').checked=true}if((part===3&&old===2&&step===3)||(part===4&&old===1&&step===2)){previousX=Number($('slider').value);$('slider').value=-5.2;$('fixed0').checked=true}render()};
 $('reset').onclick=()=>{step=0;initPart();render()};
+const requestedPart=tasks.findIndex(task=>'#'+task.n.toLowerCase().replace(' ','-')===location.hash);
+if(requestedPart>=0)part=requestedPart;
 initPart();render();
 window.addEventListener('load',()=>{if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([$('statement'),$('solution'),$('rounding')]).catch(console.error)});
 </script></body></html>

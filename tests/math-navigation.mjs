@@ -38,6 +38,22 @@ let count=0;try{for(const [mode,width,height]of [['desktop',1366,900],['mobile',
  await p.goto(base+'/skalarprodukt/#ueben');
  await checkTopic('ueben');
  if (!await p.getByRole('button', {name:'Weiter', exact:true}).isDisabled()) throw Error('Ende der Lernseite');
+ await p.getByRole('link', {name:'Prüfungen', exact:true}).click();
+ await ready();
+ const examList = p.url();
+ if (!examList.endsWith('/skalarprodukt/pruefungen/')) throw Error('Prüfungsübersicht');
+ for (const [label, part, steps] of [['2023 A1','A 1',2],['2025 B4.4','B 4.4',1],['2026 B4.2','B 4.2',1]]) {
+   await p.getByRole('link', {name:label, exact:true}).click();
+   const selected = label.startsWith('2026') ? p.locator('#parttag') : p.locator('#parts button[aria-pressed="true"]');
+   if ((await selected.textContent()).trim() !== part) throw Error('Direktlink ' + label);
+   for (let step=0; step<steps; step++) await p.locator('#next').click();
+   const hasSymbol = await p.locator('#solution, #explain').first().evaluate(element =>
+     /⊙|odot/.test(element.textContent) || Boolean(element.querySelector('mjx-c.mjx-c2299')));
+   if (!hasSymbol) throw Error('ISB-Skalarproduktzeichen ' + label);
+   await p.goto(examList);
+ }
+ await p.getByRole('link', {name:'← Skalarprodukt', exact:true}).click();
+ await checkTopic('berechnen');
  await p.locator('[data-math-navigation] a').click();
  await p.locator('a.card[href="../sinussatz/"]').click();await p.locator('[data-math-navigation] a').click();if(!p.url().endsWith('/mathematik-10/'))throw Error('Rücklink Trigonometrie');
  await p.getByRole('link',{name:'Mathematik 10 I',exact:true}).click();await p.locator('a.card[href="../../abschlusspruefung/"]').click();if(await p.locator('a.card').count()!==7)throw Error('Prüfungsjahrgänge oder Nachtermine fehlen');for(const year of[2024,2025])if(await p.locator('a.card[href="'+year+'/nachtermin/"]').count()!==1)throw Error('Nachtermin fehlt '+year);await shot('abschlusspruefungen');

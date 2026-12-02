@@ -1,4 +1,4 @@
-const topicLinks = [...document.querySelectorAll('.sections a')];
+const topicLinks = [...document.querySelectorAll('.sections a[href^="#"]')];
 const topics = topicLinks.map(link => document.getElementById(link.hash.slice(1)));
 const stepNavigation = document.querySelector('.section-steps');
 const previous = document.getElementById('section-prev');
