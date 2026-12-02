@@ -64,7 +64,6 @@ button.primary{color:#fff;background:var(--pink);border-color:var(--pink)}
 <svg id="figure" class="show-lengths" viewBox="0 0 560 365" role="img" aria-labelledby="figure-title figure-desc">
 <title id="figure-title">Zwei Zustände derselben Spiralfeder</title>
 <desc id="figure-desc">Links ist der Vergleichszustand mit einem Newton. Rechts ändern sich Verlängerung und Kraftpfeil mit der eingestellten Zugkraft. Die gestrichelte Ruhelinie liegt bei beiden Federn auf gleicher Höhe.</desc>
-<defs><marker id="tip" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12 Z" fill="#96501b"/></marker></defs>
 <path d="M112 66h90m135 0h90" stroke="#243a45" stroke-width="5"/>
 <path d="M22 146H530" stroke="#7b8b92" stroke-dasharray="6 5"/>
 <text x="24" y="136" class="small">Ruhelage</text>
@@ -75,8 +74,10 @@ button.primary{color:#fff;background:var(--pink);border-color:var(--pink)}
 <path id="spring-b" class="coil"/>
 <g id="dimension-a" stroke="#465b64"></g>
 <g id="dimension-b" stroke="#465b64"></g>
-<line id="force-a" x1="157" x2="157" stroke="#96501b" stroke-width="4" marker-end="url(#tip)"/>
-<line id="force-b" x1="382" x2="382" stroke="#96501b" stroke-width="4" marker-end="url(#tip)"/>
+<line id="force-a" x1="157" x2="157" stroke="#96501b" stroke-width="4"/>
+<path id="tip-a" fill="#96501b"/>
+<line id="force-b" x1="382" x2="382" stroke="#96501b" stroke-width="4"/>
+<path id="tip-b" fill="#96501b"/>
 <text id="label-a" x="172" class="force-label">F⃗</text>
 <text id="label-b" x="397" class="force-label">F⃗</text>
 <circle id="handle" cx="382" cy="176" r="20" fill="#94154c" fill-opacity=".08" stroke="#94154c" stroke-opacity=".65" stroke-width="1.5"/>
@@ -168,8 +169,15 @@ function renderSpring(key, x, force) {
   el('spring-'+key).setAttribute('d',springPath(x,endY));
   const line = el('force-'+key);
   line.setAttribute('y1',endY);
-  line.setAttribute('y2',tipY);
+  const headLength = Math.min(12, (tipY-endY)/2);
+  const headHalfWidth = headLength/2;
+  const headBaseY = tipY-headLength;
+  line.setAttribute('y2',headBaseY);
+  line.setAttribute('stroke-width',Math.min(4,headLength));
   line.style.display=force ? '' : 'none';
+  const tip = el('tip-'+key);
+  tip.setAttribute('d',`M${x-headHalfWidth} ${headBaseY} H${x+headHalfWidth} L${x} ${tipY} Z`);
+  tip.style.display=force ? '' : 'none';
   const label = el('label-'+key);
   label.setAttribute('y',(endY+tipY)/2+5);
   label.style.display=force ? '' : 'none';
