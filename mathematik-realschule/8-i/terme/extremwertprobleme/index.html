@@ -6,6 +6,10 @@
 .schule-model .svgtext { font-size: 15px; }
 .schule-model input[type="range"] { display: block; height: 36px; margin: 2px 0 6px; padding: 0; }
 .schule-dimensions { font-variant-numeric: tabular-nums; margin: 0 0 8px; }
+.schule-area { font-variant-numeric: tabular-nums; margin: 8px 0 0; }
+.schule-area.at-maximum { color: #126747; font-weight: 700; }
+.schule-measure-blue { fill: #205c83; font-weight: 700; }
+.schule-measure-orange { fill: #935409; font-weight: 700; }
 .schule-checks { display: grid; gap: 4px; margin: 0 0 12px; }
 .schule-checks label { display: flex; gap: 8px; align-items: center; min-height: 34px; cursor: pointer; }
 .schule-checks input { flex: 0 0 18px; width: 18px; height: 18px; margin: 0; accent-color: #962e4c; }
@@ -69,9 +73,14 @@
               <path d="M 18 0 H 0 V 18" fill="none" stroke="#e1e8ef"/>
             </pattern>
           </defs>
-          <rect x="1" y="1" width="454" height="216" rx="8" fill="#f7f9fb"/>
+          <rect id="schule-drawing-background" x="1" y="1" width="454" height="216" rx="8" fill="#f7f9fb"/>
           <rect x="110" y="24" width="324" height="133" fill="url(#schule-grid-pattern)"/>
           <rect id="schule-rectangle" x="110" y="39" width="90" height="117" fill="#c6dfed" stroke="#205c83" stroke-width="2.4"/>
+          <g id="schule-change-fills" visibility="hidden">
+            <rect id="schule-added-width" fill="#73b4d7"/>
+            <rect id="schule-removed-height" fill="#f6ca83"/>
+            <line id="schule-width-split" x1="200" x2="200" y2="156" stroke="#205c83" stroke-width="1.5" stroke-dasharray="4 3"/>
+          </g>
           <rect id="schule-original" x="110" y="39" width="90" height="117" fill="none" stroke="#536b83" stroke-width="1.7" stroke-dasharray="5 4" visibility="hidden"/>
           <rect id="schule-example-one" x="85" y="51.5" width="133" height="104.5" fill="none" stroke="#9e4900" stroke-width="2.4" stroke-dasharray="8 4" visibility="hidden"/>
           <rect id="schule-example-two" x="85" y="80" width="190" height="76" fill="none" stroke="#74529a" stroke-width="2.4" stroke-dasharray="3 4" visibility="hidden"/>
@@ -79,6 +88,14 @@
           <path id="schule-b-measure" d="M 99 156 H 107 M 103 156 V 39 M 99 39 H 107" fill="none" stroke="#205c83" stroke-width="1.4"/>
           <text id="schule-a-label" x="155" y="198" text-anchor="middle" class="svgtext">a = 5 cm</text>
           <text id="schule-b-label" x="97" y="103" text-anchor="end" class="svgtext">b = 6,5 cm</text>
+          <g id="schule-change-measures" visibility="hidden">
+            <text x="110" y="25" class="svgtext schule-measure-orange">b = (6,5 − 0,5x) cm</text>
+            <path id="schule-height-cut" fill="none" stroke="#935409" stroke-width="1.6"/>
+            <text id="schule-height-cut-label" x="97" text-anchor="end" class="svgtext schule-measure-orange">0,5x cm</text>
+            <path id="schule-width-segments" fill="none" stroke="#205c83" stroke-width="1.4"/>
+            <text x="155" y="235" text-anchor="middle" class="svgtext schule-measure-blue">5 cm</text>
+            <text id="schule-width-gain-label" y="235" text-anchor="middle" class="svgtext schule-measure-blue">x cm</text>
+          </g>
         </svg>
         <ul class="schule-legend" aria-label="Legende">
           <li id="schule-current-legend"><span></span>Original</li>
@@ -92,7 +109,11 @@
         <input id="schule-x" type="range" min="0" max="12.99" step="0.01" value="0" aria-valuetext="0 Zentimeter">
         <p class="schule-dimensions"><i>a</i> = <output id="schule-a-value">5</output>&nbsp;cm
           <span aria-hidden="true"> · </span><i>b</i> = <output id="schule-b-value">6,5</output>&nbsp;cm</p>
+        <p id="schule-area-panel" class="schule-area" hidden>Flächeninhalt <i>A</i>(<i>x</i>) =
+          <output id="schule-area-value"></output>&nbsp;cm²<span id="schule-area-maximum" hidden> · Maximum</span>
+        </p>
         <div class="schule-checks">
+          <label><input id="schule-show-changes" type="checkbox"> <span>Verlängerung und Verkürzung einzeichnen</span></label>
           <label><input id="schule-set-one" type="checkbox"> <span>Rechteck für <i>x</i><sub>1</sub> = 2 einzeichnen</span></label>
           <label><input id="schule-set-two" type="checkbox"> <span>Rechteck für <i>x</i><sub>2</sub> = 5 einzeichnen</span></label>
           <label id="schule-max-option" hidden><input id="schule-set-max" type="checkbox"> <span><i>x</i> auf die Maximumstelle setzen</span></label>
@@ -116,8 +137,8 @@
     <div class="panel schule-solution">
       <div class="math">5 + <i>x</i> &gt; 0 für alle <i>x</i> ≥ 0.</div>
       <div class="math">6,5 − 0,5<i>x</i> &gt; 0 ⇔ 6,5 &gt; 0,5<i>x</i> ⇔ <i>x</i> &lt; 13</div>
-      <p>Mit dem Original gilt <strong><i>x</i> ∈ [0; 13[ ∩ ℚ</strong>. Soll <i>a</i> tatsächlich länger werden, gilt
-        <strong><i>x</i> ∈ ]0; 13[ ∩ ℚ</strong>. Bei <i>x</i> = 13 hätte das Rechteck die Seitenlänge <i>b</i> = 0&nbsp;cm.</p>
+      <p>Der zulässige Bereich ist <strong><i>x</i> ∈ [0; 13[ ∩ ℚ</strong>. Bei <i>x</i> = 13 wäre <i>b</i> = 0&nbsp;cm. Dann entsteht kein Rechteck mehr.</p>
+      <p class="muted">(Bei <i>x</i> = 0 wird die Seite streng genommen weder verlängert noch verkürzt. Mathematisch ist das ursprüngliche Rechteck zulässig, deshalb gehört 0 zum Intervall.)</p>
     </div>
   </section>
 
@@ -145,9 +166,10 @@
     </div>
   </section>
 
-  <section class="card schule-task">
+  <section class="card schule-task" id="schule-area-task">
     <h2>3 · Flächenterm aufstellen</h2>
     <p>Gib den Flächeninhalt in Abhängigkeit von <i>x</i> als Term an. Multipliziere ihn aus und fasse zusammen.</p>
+    <p><button type="button" id="schule-show-term-drawing">Verlängerung und Verkürzung in der Zeichnung zeigen</button></p>
     <div class="actions schule-hint-actions" hidden>
       <button type="button" class="schule-next-hint">Erster Tipp</button>
       <button type="button" class="schule-show-solution" hidden>Lösung anzeigen</button>
@@ -269,8 +291,11 @@ let level=0,idx=0;function render(){let t=tasks[level][idx];$('progress').textCo
   const exampleOne = get('set-one');
   const exampleTwo = get('set-two');
   const maximum = get('set-max');
+  const changes = get('show-changes');
+  const areaPanel = get('area-panel');
   const maximumX = 4;
   const format = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 3 });
+  const formatArea = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 5 });
   const originX = 110;
   const baseline = 156;
   const scale = 18;
@@ -290,6 +315,36 @@ let level=0,idx=0;function render(){let t=tasks[level][idx];$('progress').textCo
     rectangle.setAttribute('visibility', visible ? 'visible' : 'hidden');
   }
 
+  function renderChanges(x, top, right) {
+    const visible = changes.checked;
+    const originalTop = baseline - 6.5 * scale;
+    const originalRight = originX + 5 * scale;
+    const gainCenter = (originalRight + right) / 2;
+    const gainLabel = Math.max(originalRight + 28, gainCenter);
+    setRectangleVisibility(get('change-fills'), visible);
+    setRectangleVisibility(get('change-measures'), visible);
+    get('drawing').setAttribute('viewBox', visible ? '0 0 456 246' : '0 0 456 218');
+    get('drawing-background').setAttribute('height', visible ? 244 : 216);
+    if (!visible) return;
+
+    const added = get('added-width');
+    added.setAttribute('x', originalRight);
+    added.setAttribute('y', top);
+    added.setAttribute('width', x * scale);
+    added.setAttribute('height', baseline - top);
+    const removed = get('removed-height');
+    removed.setAttribute('x', originX);
+    removed.setAttribute('y', originalTop);
+    removed.setAttribute('width', 5 * scale);
+    removed.setAttribute('height', top - originalTop);
+    get('width-split').setAttribute('y1', top);
+    get('height-cut').setAttribute('d', `M 99 ${originalTop} H 107 M 103 ${originalTop} V ${top} M 99 ${top} H 107`);
+    get('height-cut-label').setAttribute('y', (originalTop + top) / 2 + 5);
+    get('width-segments').setAttribute('d', `M ${originX} 208 v 8 M ${originX} 212 H ${right}
+      M ${originalRight} 208 v 8 M ${right} 208 v 8 M ${gainCenter} 212 L ${gainLabel} 221`);
+    get('width-gain-label').setAttribute('x', gainLabel);
+  }
+
   function renderRectangle() {
     const x = Number(range.value);
     const { a, b } = dimensions(x);
@@ -303,17 +358,25 @@ let level=0,idx=0;function render(){let t=tasks[level][idx];$('progress').textCo
     get('a-value').textContent = format.format(a);
     get('b-value').textContent = format.format(b);
     get('drawing-desc').textContent = (x === 0 ? 'Original' : 'Rechteck für x = ' + format.format(x) + ' cm') +
-      ' mit den Seitenlängen ' + aText + ' und ' + bText + '.';
+      ' mit den Seitenlängen ' + aText + ' und ' + bText + '.' +
+      (changes.checked ? ' Die Verlängerung um x cm ist blau markiert, die Verkürzung um 0,5x cm orange.' : '');
 
     drawRectangle(get('rectangle'), a, b);
     get('a-label').setAttribute('x', (originX + right) / 2);
-    get('a-label').textContent = aText;
+    get('a-label').textContent = changes.checked ? 'a = (5 + x) cm' : aText;
     get('b-label').setAttribute('y', Math.min(148, (top + baseline) / 2 + 5));
     get('b-label').textContent = bText;
     get('a-measure').setAttribute('d', 'M ' + originX + ' 169 v 8 M ' + originX + ' 173 H ' + right + ' M ' + right + ' 169 v 8');
     get('b-measure').setAttribute('d', 'M 99 156 H 107 M 103 156 V ' + top + ' M 99 ' + top + ' H 107');
 
     get('current-legend').lastChild.textContent = x === 0 ? 'Original' : 'Aktuelles Rechteck';
+    renderChanges(x, top, right);
+    if (!areaPanel.hidden) {
+      get('area-value').textContent = formatArea.format(a * b);
+      get('area-maximum').hidden = x !== maximumX;
+      areaPanel.classList.toggle('at-maximum', x === maximumX);
+    }
+
     get('original-legend').hidden = x === 0;
     setRectangleVisibility(get('original'), x !== 0);
 
@@ -339,6 +402,12 @@ let level=0,idx=0;function render(){let t=tasks[level][idx];$('progress').textCo
   }
 
   range.addEventListener('input', () => setX(Number(range.value)));
+  changes.addEventListener('change', renderRectangle);
+  get('show-term-drawing').addEventListener('click', () => {
+    changes.checked = true;
+    setX(Number(range.value) || 2);
+    changes.focus();
+  });
   for (const [checkbox, value] of [[exampleOne, 2], [exampleTwo, 5], [maximum, maximumX]]) {
     checkbox.addEventListener('change', () => {
       if (checkbox.checked) setX(value);
@@ -348,6 +417,7 @@ let level=0,idx=0;function render(){let t=tasks[level][idx];$('progress').textCo
   get('reset').addEventListener('click', () => {
     exampleOne.checked = false;
     exampleTwo.checked = false;
+    changes.checked = false;
     setX(0);
   });
 
@@ -375,6 +445,10 @@ let level=0,idx=0;function render(){let t=tasks[level][idx];$('progress').textCo
     nextHint.addEventListener('click', () => {
       const hint = hints[shown];
       hint.hidden = false;
+      if (shown === 0 && task.id === 'schule-area-task') {
+        changes.checked = true;
+        renderRectangle();
+      }
       shown += 1;
       if (shown === hints.length) {
         nextHint.hidden = true;
@@ -391,6 +465,8 @@ let level=0,idx=0;function render(){let t=tasks[level][idx];$('progress').textCo
       toggle.textContent = solution.hidden ? 'Lösung anzeigen' : 'Lösung ausblenden';
       if (task.id === 'schule-optimum-task' && !solution.hidden) {
         get('max-option').hidden = false;
+        areaPanel.hidden = false;
+        renderRectangle();
       }
     });
   }
