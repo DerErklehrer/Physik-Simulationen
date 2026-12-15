@@ -217,6 +217,12 @@ tip.addEventListener('toggle', () => {
   }
 });
 
+element('next-tip').addEventListener('click', () => {
+  picture.open = true;
+  for (const diagram of picture.querySelectorAll('.operation-visual')) diagram.open = true;
+  picture.querySelector('summary').focus();
+});
+
 showSolution.addEventListener('click', () => {
   if (showSolution.disabled) return;
   if (solution.hidden) {

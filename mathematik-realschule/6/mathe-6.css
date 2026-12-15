@@ -45,3 +45,10 @@ figcaption { font-size: .93rem; margin-top: 9px; }
 .numberline > span::before { content: ''; position: absolute; top: -6px; left: 50%; width: 2px; height: 10px; background: #263544; }
 .numberline > span.marked::before { width: 10px; height: 10px; top: -6px; left: calc(50% - 4px); border-radius: 50%; background: #a42651; }
 .numberline > span.marked { color: #9c2946; }
+
+.writing-note {
+  margin: 12px 0;
+  padding: 8px 12px;
+  border-inline-start: 3px solid #9c2946;
+  background: #fff3f6;
+}

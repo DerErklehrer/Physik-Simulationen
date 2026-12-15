@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Übungen zum Rechnen mit rationalen Zahlen · Mathematik 6 · Der ErkLehrer</title>
   <link rel="stylesheet" href="../mathe-6.css">
-  <link rel="stylesheet" href="uebungen.css?v=rechenbilder">
-  <script type="module" src="uebungen.mjs?v=rechenbilder"></script>
+  <link rel="stylesheet" href="uebungen.css?v=tippstufen">
+  <script type="module" src="uebungen.mjs?v=tippstufen"></script>
 </head>
 <body>
   <header>Der <b>Erk</b>Lehrer<span>.</span></header>
@@ -45,6 +45,7 @@
         </label>
         <button type="button" class="new" id="new-task">Neue Zufallsaufgabe</button>
       </div>
+      <p class="writing-note">Nutze dein Übungsheft und einen Stift. Schreibe die Rechenschritte auf und übertrage anschließend dein Ergebnis in das Eingabefeld.</p>
       <section aria-labelledby="task-title">
         <h2 id="task-title">Berechne den Term</h2>
         <p id="expression" class="expression" aria-live="polite"></p>
@@ -57,10 +58,14 @@
         <p class="note" id="answer-format">Gib den genauen Wert ein, z. B. 0,75, 3/4 oder 1 1/2.</p>
         <p id="feedback" role="status"></p>
       </section>
-      <details id="hint"><summary>Tipp</summary><p id="hint-text"></p></details>
-      <details id="picture"><summary>Bildliche Darstellung</summary><div id="picture-content"></div></details>
+      <details id="hint">
+        <summary>Tipp 1 · Rechenhinweis</summary>
+        <p id="hint-text"></p>
+        <button type="button" id="next-tip" aria-controls="picture">Weiter zu Tipp 2</button>
+      </details>
+      <details id="picture"><summary>Tipp 2 · Bildliche Darstellung</summary><div id="picture-content"></div></details>
       <button type="button" id="show-solution" aria-controls="solution" aria-expanded="false" aria-describedby="solution-note" disabled>Musterlösung anzeigen</button>
-      <p class="note" id="solution-note">Öffne zuerst den Tipp zu dieser Aufgabe.</p>
+      <p class="note" id="solution-note">Öffne zuerst Tipp 1 zu dieser Aufgabe.</p>
       <section id="solution" aria-labelledby="solution-title" hidden>
         <h2 id="solution-title">Musterlösung</h2>
         <ol id="solution-steps"></ol>
