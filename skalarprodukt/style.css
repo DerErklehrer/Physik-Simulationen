@@ -15,6 +15,7 @@ main { max-width: 62rem; margin: auto; padding: 1.2rem 1rem 2rem; }
 a { color: var(--accent); text-underline-offset: .15em; }
 :focus-visible { outline: 3px solid #944d00; outline-offset: 3px; }
 .intro { display: flex; gap: 1rem; align-items: flex-start; margin: .9rem 0 1rem; }
+.intro > div { min-width: 0; overflow-wrap: anywhere; }
 .intro img { width: clamp(58px, 12vw, 100px); height: auto; margin: .5rem 0 0 auto; }
 h1, h2, h3 { line-height: 1.2; margin: 0 0 .55em; }
 h1 { font-size: clamp(2rem, 5vw, 3rem); color: #202630; }
@@ -77,12 +78,14 @@ figure { margin: 0; width: min(100%, 23rem); }
 footer { font-size: .86rem; }
 .exam-table { width: 100%; border-collapse: collapse; background: #fff; }
 .exam-table th, .exam-table td { border: 1px solid var(--line); padding: .65rem; text-align: left; }
+.exam-table td { overflow-wrap: anywhere; }
 .exam-table thead { background: #fff9fa; }
 .exam-link { display: inline-block; font-weight: 650; white-space: nowrap; }
 @media (max-width: 730px) { .distance-example { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 @media (max-width: 420px) {
   main { padding-inline: .65rem; }
-  .intro { gap: .25rem; }
+  .intro { gap: .5rem; }
+  .exam-table th, .exam-table td { padding: .45rem; }
   .rule { font-size: .9rem; }
   .sections a { padding-inline: .55rem; }
 }
