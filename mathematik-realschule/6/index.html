@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mathematik 6 · Rationale Zahlen · Der ErkLehrer</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f5f8; color: #263544; font: 16px/1.6 system-ui, 'Segoe UI', sans-serif; }
+    header { background: #202630; color: white; padding: 18px max(18px, calc((100vw - 1050px)/2)); font-size: 23px; font-weight: 800; }
+    header b { color: #ff6670; }
+    header span { color: #ffb45d; }
+    main { max-width: 1050px; margin: auto; padding: 22px 18px 36px; }
+    a { color: #9c2946; }
+    :focus-visible { outline: 3px solid #a34a00; outline-offset: 3px; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0; }
+    h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); margin: 0; }
+    h3 { margin: 0 0 8px; }
+    p { margin: 8px 0; }
+    .crumb { font-size: .92rem; }
+    .intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 26px; padding: 20px 0; }
+    .intro img { width: min(100%, 220px); height: auto; }
+    .topics { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 20px; }
+    .card { padding: clamp(16px, 3vw, 24px); margin: 0 0 16px; background: white; border: 1px solid #dbe1e6; border-radius: 14px; }
+    details { margin-top: 12px; border-top: 1px solid #dbe1e6; padding-top: 10px; }
+    summary { cursor: pointer; color: #9c2946; font-weight: 650; }
+    math { font-size: 1.15em; }
+    ul { padding-inline-start: 1.35em; }
+    footer { margin-top: 30px; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header>Der <b>Erk</b>Lehrer<span>.</span></header>
+  <main>
+    <nav class="crumb" aria-label="Übergeordnete Übersicht"><a href="../">← Mathematik Realschule</a></nav>
+    <div class="intro">
+      <div>
+        <h1>Mathematik 6</h1>
+        <h2>Rationale Zahlen</h2>
+      </div>
+      <img src="../../assets/logos/mathe-6.webp" width="480" height="320" alt="">
+    </div>
+
+    <nav class="topics" aria-label="Themen des Lernbereichs">
+      <a href="#brueche">Brüche verstehen</a>
+      <a href="#rechnen">Mit Brüchen rechnen</a>
+      <a href="#darstellungen">Bruch, Dezimalzahl und Prozent</a>
+      <a href="#zahlengerade">Zahlengerade und Vorzeichen</a>
+    </nav>
+
+    <section class="card" id="brueche">
+      <h3>Brüche verstehen</h3>
+      <p>Ein Rezept verlangt ein halbes Päckchen Quark. Das ganze Päckchen wiegt 250 g, also brauchst du 125 g.</p>
+      <p>Der Nenner gibt an, in wie viele gleich große Teile ein Ganzes geteilt wird. Der Zähler gibt an, wie viele dieser Teile gemeint sind. Beim Erweitern oder Kürzen ändern sich Zähler und Nenner mit demselben Faktor beziehungsweise Teiler. Der Wert des Bruchs bleibt gleich.</p>
+      <details>
+        <summary>Wie viel sind drei Viertel von 240 g?</summary>
+        <p>Ein Viertel sind <math><mn>240</mn><mtext> g</mtext><mo>:</mo><mn>4</mn><mo>=</mo><mn>60</mn><mtext> g</mtext></math>. Drei Viertel sind <math><mn>3</mn><mo>⋅</mo><mn>60</mn><mtext> g</mtext><mo>=</mo><mn>180</mn><mtext> g</mtext></math>.</p>
+      </details>
+      <details>
+        <summary>Kürze sechs Achtel so weit wie möglich.</summary>
+        <p><math><mfrac><mn>6</mn><mn>8</mn></mfrac><mo>=</mo><mfrac><mrow><mn>6</mn><mo>:</mo><mn>2</mn></mrow><mrow><mn>8</mn><mo>:</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mn>3</mn><mn>4</mn></mfrac></math>. Drei und vier haben keinen gemeinsamen Teiler größer als eins.</p>
+      </details>
+    </section>
+
+    <section class="card" id="rechnen">
+      <h3>Mit Brüchen rechnen</h3>
+      <ul>
+        <li><strong>Addieren und subtrahieren.</strong> Bringe die Brüche auf einen gemeinsamen Nenner. Addiere oder subtrahiere die Zähler und behalte den gemeinsamen Nenner bei.</li>
+        <li><strong>Multiplizieren.</strong> Multipliziere Zähler mit Zähler und Nenner mit Nenner. Du kannst passende Faktoren auch vor dem Ausmultiplizieren kürzen.</li>
+        <li><strong>Dividieren.</strong> Multipliziere den ersten Bruch mit dem Kehrbruch des zweiten Bruchs. Der zweite Bruch darf den Wert null nicht haben.</li>
+      </ul>
+      <details>
+        <summary>Warum ergibt ein Halb plus ein Drittel fünf Sechstel?</summary>
+        <p>Ein Halb sind drei Sechstel und ein Drittel sind zwei Sechstel. Zusammen sind es fünf Sechstel.</p>
+        <math display="block">
+          <mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>3</mn></mfrac>
+          <mo>=</mo><mfrac><mn>3</mn><mn>6</mn></mfrac><mo>+</mo><mfrac><mn>2</mn><mn>6</mn></mfrac>
+          <mo>=</mo><mfrac><mn>5</mn><mn>6</mn></mfrac>
+        </math>
+      </details>
+    </section>
+
+    <section class="card" id="darstellungen">
+      <h3>Bruch, Dezimalzahl und Prozent</h3>
+      <p>„Prozent“ bedeutet „von hundert“. Ein Viertel, 0,25 und 25 % beschreiben denselben Anteil.</p>
+      <details>
+        <summary>Schreibe drei Fünftel als Dezimalzahl und in Prozentschreibweise.</summary>
+        <p>Erweitere mit 20. Dann kannst du die Anzahl der Hundertstel direkt ablesen.</p>
+        <math display="block">
+          <mfrac><mn>3</mn><mn>5</mn></mfrac><mo>=</mo><mfrac><mn>60</mn><mn>100</mn></mfrac>
+          <mo>=</mo><mn>0,6</mn><mo>=</mo><mn>60</mn><mo>%</mo>
+        </math>
+      </details>
+    </section>
+
+    <section class="card" id="zahlengerade">
+      <h3>Zahlengerade und Vorzeichen</h3>
+      <p>Je weiter rechts eine Zahl auf der Zahlengeraden liegt, desto größer ist sie. Negative Zahlen liegen links von null, positive rechts davon.</p>
+      <details>
+        <summary>Welche Temperatur ist höher, −0,5 °C oder −1,5 °C?</summary>
+        <p>−0,5 °C ist höher. Die Zahl −0,5 liegt auf der Zahlengeraden rechts von −1,5.</p>
+      </details>
+    </section>
+
+    <footer><a href="https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/6/mathematik/mathe">LehrplanPLUS Realschule · Mathematik 6 · Lernbereich 1</a></footer>
+  </main>
+</body>
+</html>
