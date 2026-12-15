@@ -156,7 +156,7 @@ function decimalMovement(node) {
   const end = Math.ceil(Math.max(from, to) / major) * major;
   const step = (end - start) / 100 > 70 ? 200 : 100;
   const caption = 'Beginne bei ' + decimalLabel(from) + '. Gehe um ' + decimalLabel(Math.abs(to - from)) +
-    ' nach ' + direction + '. Lies die Zahl an der Pfeilspitze ab.';
+    ' nach ' + direction + '. Berechne den genauen Wert an der Pfeilspitze.';
   return '<details class="operation-visual"><summary>Rechenpfeil anzeigen</summary><p>' + caption + '</p>' +
     numberLine(from, start, end, step, major, { destination: to }) + '</details>';
 }
