@@ -87,3 +87,19 @@ dialog form { margin-top: 15px; }
 }
 .decimal-zoom { max-width: 26rem; background: #f3f5f8; border-radius: 8px; padding: 3px 8px 0; }
 .decimal-zoom .decimal-line { margin-inline: 23px; }
+
+.calculation-picture { margin: 14px 0 20px; }
+.calculation-picture .operation-visual { padding: 8px 12px; border: 1px solid #dbe1e6; border-radius: 8px; }
+.fraction-units.dense { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 15rem)); }
+.fraction-units.dense .strip { gap: 0; }
+.fraction-units.dense .strip > span + span { border-left: 1px solid #263544; }
+.decimal-line.with-arrow { margin-top: 40px; }
+.calculation-arrow {
+  position: absolute;
+  top: -19px;
+  height: 12px;
+  display: block;
+  background: #9c2946;
+  clip-path: polygon(0 40%, calc(100% - min(8px, 42%)) 40%, calc(100% - min(8px, 42%)) 0, 100% 50%, calc(100% - min(8px, 42%)) 100%, calc(100% - min(8px, 42%)) 60%, 0 60%);
+}
+.calculation-arrow.backwards { transform: scaleX(-1); }
