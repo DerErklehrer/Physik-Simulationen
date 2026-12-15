@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Übungen zum Rechnen mit rationalen Zahlen · Mathematik 6 · Der ErkLehrer</title>
+  <link rel="stylesheet" href="../mathe-6.css">
+  <link rel="stylesheet" href="uebungen.css">
+  <script type="module" src="uebungen.mjs"></script>
+</head>
+<body>
+  <header>Der <b>Erk</b>Lehrer<span>.</span></header>
+  <main>
+    <nav class="crumb" aria-label="Seitenpfad">
+      <a href="../">Mathematik 6</a><span aria-hidden="true">/</span><a href="../rationale-zahlen/">Rationale Zahlen</a>
+    </nav>
+    <h1>Übungen zum Rechnen mit rationalen Zahlen</h1>
+    <form class="panel practice" id="practice" hidden>
+      <div class="choices">
+        <label>Zahlenschreibweise
+          <select id="category">
+            <option value="fractions">Nur Brüche</option>
+            <option value="mixed">Unechte Brüche und gemischte Zahlen</option>
+            <option value="decimals">Nur Dezimalzahlen</option>
+            <option value="pairs">Zwei Schreibweisen kombiniert</option>
+            <option value="all">Alle drei Schreibweisen kombiniert</option>
+          </select>
+        </label>
+        <label>Niveau
+          <select id="level">
+            <option value="0">Einstiegsniveau</option>
+            <option value="1">Mittleres Niveau</option>
+            <option value="2">Prüfungsniveau</option>
+            <option value="3">Weiterführendes Niveau</option>
+          </select>
+        </label>
+        <label>Rechenart
+          <select id="operation">
+            <option value="random">Zufällige Rechenart</option>
+            <option value="+">Addition</option>
+            <option value="−">Subtraktion</option>
+            <option value="·">Multiplikation</option>
+            <option value=":">Division</option>
+          </select>
+        </label>
+        <button type="button" class="new" id="new-task">Neue Zufallsaufgabe</button>
+      </div>
+      <section aria-labelledby="task-title">
+        <h2 id="task-title">Berechne den Term</h2>
+        <p id="expression" class="expression" aria-live="polite"></p>
+        <div id="rules" class="rules" aria-label="Rechenregeln öffnen"></div>
+        <label for="answer">Dein Ergebnis</label>
+        <div class="actions">
+          <input id="answer" type="text" autocomplete="off" spellcheck="false" aria-describedby="answer-format">
+          <button type="submit">Prüfen</button>
+        </div>
+        <p class="note" id="answer-format">Gib den genauen Wert ein, z. B. 0,75, 3/4 oder 1 1/2.</p>
+        <p id="feedback" role="status"></p>
+      </section>
+      <details id="hint"><summary>Tipp</summary><p id="hint-text"></p></details>
+      <details id="picture"><summary>Bildliche Darstellung</summary><div id="picture-content"></div></details>
+      <button type="button" id="show-solution" aria-controls="solution" aria-expanded="false" aria-describedby="solution-note" disabled>Musterlösung anzeigen</button>
+      <p class="note" id="solution-note">Öffne zuerst den Tipp zu dieser Aufgabe.</p>
+      <section id="solution" aria-labelledby="solution-title" hidden>
+        <h2 id="solution-title">Musterlösung</h2>
+        <ol id="solution-steps"></ol>
+      </section>
+    </form>
+    <noscript><p>Aktiviere JavaScript, um Zufallsaufgaben zu erstellen und deine Ergebnisse zu prüfen.</p></noscript>
+  </main>
+  <dialog id="rule-dialog" aria-labelledby="rule-title">
+    <h2 id="rule-title"></h2>
+    <p id="rule-text"></p>
+    <form method="dialog"><button autofocus>Schließen</button></form>
+  </dialog>
+</body>
+</html>
