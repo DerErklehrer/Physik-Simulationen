@@ -49,30 +49,75 @@ function showRules(task) {
   }
 }
 
-function showPicture(task) {
-  const values = task.leaves.map(({ value }) => value.n / value.d);
-  const min = Math.min(0, Math.floor(Math.min(...values)));
-  const max = Math.max(0, Math.ceil(Math.max(...values)));
-  const position = value => (value - min) / (max - min) * 100;
-  const zero = position(0);
-  const display = element('picture-content');
-  const label = value => (value < 0 ? '−' : '') + Math.abs(value);
-  const ticks = [...new Set([min, 0, max])].map(value =>
-    '<span style="left:' + position(value) + '%">' + label(value) + '</span>'
-  ).join('');
-  const segments = task.leaves.map((leaf, i) => {
-    const end = position(values[i]);
-    return '<span>' + math(term(leaf)) + '</span><div class="axis" style="--zero:' + zero +
-      '%" aria-hidden="true"><div class="segment" style="left:' + Math.min(zero, end) + '%;width:' +
-      Math.abs(zero - end) + '%"></div></div>';
+function fractionFigures(leaves) {
+  if (!leaves.length) return '';
+  const figures = leaves.map(leaf => {
+    const { n, d, raw } = leaf.value;
+    const numerator = Math.abs(raw ? raw[0] : n);
+    const denominator = raw ? raw[1] : d;
+    const wholes = Math.floor(numerator / denominator);
+    const rest = numerator % denominator;
+    const strips = Array.from({ length: Math.max(1, wholes + Number(rest > 0)) }, (_, index) => {
+      const marked = index < wholes ? denominator : rest;
+      const pieces = Array.from({ length: denominator }, (_, part) =>
+        part < marked ? '<span class="filled"></span>' : '<span></span>'
+      ).join('');
+      return '<span class="strip" style="--parts:' + denominator + '">' + pieces + '</span>';
+    }).join('');
+    const description = (wholes ? wholes + (wholes === 1 ? ' Ganzes' : ' Ganze') + (rest ? ' und ' : '') : '') + (rest ? rest + ' von ' + denominator + ' gleich großen Stücken' : wholes ? '' : 'Keine Stücke');
+    return '<figure class="fraction-figure"><figcaption>' + math(term(leaf)) +
+      '</figcaption><div class="fraction-units" role="img" aria-label="' + description + (n < 0 ? ', dargestellt ist der Betrag' : '') + '">' + strips + '</div></figure>';
   }).join('');
+  const signed = leaves.some(({ value }) => value.n < 0) ? ' Bei einer negativen Zahl zeigen die Stücke den Betrag. Das Minuszeichen steht am Bruch.' : '';
+  return '<h3>Bruchstücke</h3><p>Jeder Streifen ist ein Ganzes. Der Nenner gibt die Einteilung an. Die magentafarbenen Stücke zeigen, wie viele Teile gemeint sind.' +
+    signed + '</p>' + figures;
+}
+
+function decimalFigures(leaves) {
+  if (!leaves.length) return '';
+  const scale = 1000;
+  const values = leaves.map(({ value }) => Math.round(value.n * scale / value.d));
+  const min = Math.min(0, Math.floor(Math.min(...values) / scale)) * scale;
+  const max = Math.max(0, Math.ceil(Math.max(...values) / scale)) * scale;
+  const label = value => String(value / scale).replace('-', '−').replace('.', ',');
+  function numberLine(value, start, end, step, majorStep, zoom = false) {
+    const position = tick => (tick - start) / (end - start) * 100;
+    const count = (end - start) / step;
+    const ticks = Array.from({ length: count + 1 }, (_, index) => {
+      const tick = start + index * step;
+      const major = (tick - start) % majorStep === 0;
+      const zero = tick === 0 ? ' zero' : '';
+      return '<span class="tick' + (major ? ' major' : '') + zero + '" style="left:' + position(tick) + '%">' +
+        (major ? '<span>' + label(tick) + '</span>' : '') + '</span>';
+    }).join('');
+    const precision = label(step);
+    return '<div class="decimal-line' + (zoom ? ' zoom' : '') + '" role="img" aria-label="' +
+      (zoom ? 'Ausschnitt. ' : 'Zahlengerade. ') + label(value) + ' liegt zwischen ' + label(start) + ' und ' + label(end) +
+      '. Teilstriche im Abstand von ' + precision + '.">' + ticks +
+      '<span class="decimal-point" style="left:' + position(value) + '%"></span></div>';
+  }
+  const figures = leaves.map((leaf, index) => {
+    const value = values[index];
+    const step = value % 10 !== 0 ? 1 : value % 100 !== 0 ? 10 : 100;
+    const span = 10 * step;
+    const start = Math.floor(value / span) * span;
+    const zoom = step < 100
+      ? '<div class="decimal-zoom"><p class="note">Ausschnitt · Ein Teilstrich entspricht ' + label(step) +
+        '.</p>' + numberLine(value, start, start + span, step, span / 2, true) + '</div>' : '';
+    return '<figure class="decimal-figure"><figcaption>' + math(term(leaf)) + '</figcaption>' +
+      numberLine(value, min, max, 100, scale) + zoom + '</figure>';
+  }).join('');
+  return '<h3>Dezimalzahlen auf der Zahlengeraden</h3><p>Der Punkt markiert die Zahl. Zwischen zwei ganzen Zahlen liegen zehn gleich große Schritte.</p>' + figures;
+}
+
+function showPicture(task) {
+  const fractions = task.leaves.filter(leaf => leaf.style !== 'decimal');
+  const decimals = task.leaves.filter(leaf => leaf.style === 'decimal');
   const nodes = postorder(task.node);
-  const plan = nodes.length > 1 ? '<p><strong>Rechenplan</strong></p><ol>' +
+  const plan = nodes.length > 1 ? '<h3>Rechenplan</h3><ol>' +
     nodes.slice(0, -1).map(node => '<li>Berechne ' + math(term(node)) + '.</li>').join('') +
     '<li>Setze die Zwischenergebnisse in den ganzen Term ein.</li></ol>' : '';
-  display.innerHTML = '<p>Jeder Balken reicht von null bis zur angegebenen Zahl. Alle Balken haben denselben Maßstab.</p>' +
-    '<div class="operands"><span></span><div class="axis-labels" aria-hidden="true">' + ticks +
-    '</div>' + segments + '</div>' + plan;
+  element('picture-content').innerHTML = fractionFigures(fractions) + decimalFigures(decimals) + plan;
 }
 
 function updateSolutionButton(visible) {
