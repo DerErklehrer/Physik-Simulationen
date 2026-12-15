@@ -50,11 +50,14 @@ function setAngle(degrees) {
   drawAngle();
 }
 
+const rightPreset = document.getElementById('angle-right');
+const randomPreset = document.getElementById('angle-random');
 angle.addEventListener('input', drawAngle);
-document.getElementById('angle-right').addEventListener('click', () => setAngle(90));
-document.getElementById('angle-random').addEventListener('click', () => {
+rightPreset.addEventListener('click', () => setAngle(90));
+randomPreset.addEventListener('click', () => {
   const availableAngles = Array.from({length: 181}, (_, degrees) => degrees)
     .filter(degrees => degrees !== 90 && degrees !== angle.valueAsNumber);
   setAngle(availableAngles[Math.floor(Math.random() * availableAngles.length)]);
 });
 drawAngle();
+for (const control of [angle, rightPreset, randomPreset]) control.disabled = false;

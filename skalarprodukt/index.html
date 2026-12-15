@@ -8,8 +8,8 @@
   <script defer src="abschnitte.js"></script>
   <noscript><style>main > section[hidden] { display: block; }</style></noscript>
   <script>window.MathJax = {tex: {inlineMath: [['\\(', '\\)']]}};</script>
+  <script defer src="winkel.js?v=4"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-  <script defer src="winkel.js?v=3"></script>
 </head>
 <body>
   <header class="brand"><div>Der <b>Erk</b>Lehrer<span>.</span></div></header>
@@ -71,10 +71,10 @@
         <h3>Was verrät das Vorzeichen?</h3>
         <p>Die beiden Vektoren behalten ihre Beträge 3 und 4. Verändere den Winkel und beobachte das Skalarprodukt. Hier gilt \(\vec u\odot\vec v=12\cdot\cos\varphi\).</p>
         <label for="angle">Winkel φ <output id="angle-value" for="angle">60°</output></label>
-        <input id="angle" type="range" min="0" max="180" value="60" aria-valuetext="60 Grad">
+        <input id="angle" type="range" min="0" max="180" value="60" disabled aria-valuetext="60 Grad">
         <div class="angle-presets">
-          <button type="button" id="angle-right">90°</button>
-          <button type="button" id="angle-random">Zufällige Position</button>
+          <button type="button" id="angle-right" disabled>90°</button>
+          <button type="button" id="angle-random" disabled>Zufällige Position</button>
         </div>
         <svg id="angle-figure" viewBox="44 -14 272 166" role="img" aria-labelledby="angle-title">
           <title id="angle-title">Vektoren u und v mit gemeinsamem Anfangspunkt und Winkel φ</title>
