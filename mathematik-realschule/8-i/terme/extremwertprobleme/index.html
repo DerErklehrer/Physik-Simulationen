@@ -89,7 +89,6 @@
           <text id="schule-a-label" x="155" y="198" text-anchor="middle" class="svgtext">a = 5 cm</text>
           <text id="schule-b-label" x="97" y="103" text-anchor="end" class="svgtext">b = 6,5 cm</text>
           <g id="schule-change-measures" visibility="hidden">
-            <text x="110" y="25" class="svgtext schule-measure-orange">b = (6,5 − 0,5x) cm</text>
             <path id="schule-height-cut" fill="none" stroke="#935409" stroke-width="1.6"/>
             <text id="schule-height-cut-label" x="97" text-anchor="end" class="svgtext schule-measure-orange">0,5x cm</text>
             <path id="schule-width-segments" fill="none" stroke="#205c83" stroke-width="1.4"/>
@@ -113,7 +112,7 @@
           <output id="schule-area-value"></output>&nbsp;cm²<span id="schule-area-maximum" hidden> · Maximum</span>
         </p>
         <div class="schule-checks">
-          <label><input id="schule-show-changes" type="checkbox"> <span>Verlängerung und Verkürzung einzeichnen</span></label>
+          <label><input id="schule-show-changes" type="checkbox"> <span>Seitenterme und Änderungen einzeichnen</span></label>
           <label><input id="schule-set-one" type="checkbox"> <span>Rechteck für <i>x</i><sub>1</sub> = 2 einzeichnen</span></label>
           <label><input id="schule-set-two" type="checkbox"> <span>Rechteck für <i>x</i><sub>2</sub> = 5 einzeichnen</span></label>
           <label id="schule-max-option" hidden><input id="schule-set-max" type="checkbox"> <span><i>x</i> auf die Maximumstelle setzen</span></label>
@@ -169,7 +168,7 @@
   <section class="card schule-task" id="schule-area-task">
     <h2>3 · Flächenterm aufstellen</h2>
     <p>Gib den Flächeninhalt in Abhängigkeit von <i>x</i> als Term an. Multipliziere ihn aus und fasse zusammen.</p>
-    <p><button type="button" id="schule-show-term-drawing">Verlängerung und Verkürzung in der Zeichnung zeigen</button></p>
+    <p><button type="button" id="schule-show-term-drawing">Seitenterme in der Zeichnung zeigen</button></p>
     <div class="actions schule-hint-actions" hidden>
       <button type="button" class="schule-next-hint">Erster Tipp</button>
       <button type="button" class="schule-show-solution" hidden>Lösung anzeigen</button>
@@ -350,22 +349,36 @@ let level=0,idx=0;function render(){let t=tasks[level][idx];$('progress').textCo
     const { a, b } = dimensions(x);
     const right = originX + a * scale;
     const top = baseline - b * scale;
-    const aText = 'a = ' + format.format(a) + ' cm';
-    const bText = 'b = ' + format.format(b) + ' cm';
+    const showTerms = changes.checked;
+    const aValue = showTerms ? '(5 + x)' : format.format(a);
+    const bValue = showTerms ? '(6,5 − 0,5x)' : format.format(b);
+    const aText = 'a = ' + aValue + ' cm';
+    const bText = 'b = ' + bValue + ' cm';
 
     get('x-value').textContent = format.format(x);
     range.setAttribute('aria-valuetext', format.format(x) + ' Zentimeter');
-    get('a-value').textContent = format.format(a);
-    get('b-value').textContent = format.format(b);
+    get('a-value').textContent = aValue;
+    get('b-value').textContent = bValue;
     get('drawing-desc').textContent = (x === 0 ? 'Original' : 'Rechteck für x = ' + format.format(x) + ' cm') +
       ' mit den Seitenlängen ' + aText + ' und ' + bText + '.' +
       (changes.checked ? ' Die Verlängerung um x cm ist blau markiert, die Verkürzung um 0,5x cm orange.' : '');
 
     drawRectangle(get('rectangle'), a, b);
-    get('a-label').setAttribute('x', (originX + right) / 2);
-    get('a-label').textContent = changes.checked ? 'a = (5 + x) cm' : aText;
-    get('b-label').setAttribute('y', Math.min(148, (top + baseline) / 2 + 5));
-    get('b-label').textContent = bText;
+    const aLabel = get('a-label');
+    aLabel.setAttribute('x', (originX + right) / 2);
+    aLabel.classList.toggle('schule-measure-blue', showTerms);
+    aLabel.textContent = aText;
+
+    const bLabel = get('b-label');
+    const heightCenter = (top + baseline) / 2;
+    const labelX = showTerms ? 26 : 97;
+    const labelY = showTerms ? Math.max(100, Math.min(138, heightCenter)) : Math.min(148, heightCenter + 5);
+    bLabel.setAttribute('x', labelX);
+    bLabel.setAttribute('y', labelY);
+    bLabel.setAttribute('text-anchor', showTerms ? 'middle' : 'end');
+    bLabel.setAttribute('transform', showTerms ? 'rotate(-90 ' + labelX + ' ' + labelY + ')' : '');
+    bLabel.classList.toggle('schule-measure-orange', showTerms);
+    bLabel.textContent = bText;
     get('a-measure').setAttribute('d', 'M ' + originX + ' 169 v 8 M ' + originX + ' 173 H ' + right + ' M ' + right + ' 169 v 8');
     get('b-measure').setAttribute('d', 'M 99 156 H 107 M 103 156 V ' + top + ' M 99 ' + top + ' H 107');
 
