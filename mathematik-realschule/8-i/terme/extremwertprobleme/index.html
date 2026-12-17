@@ -112,7 +112,7 @@
           <output id="schule-area-value"></output>&nbsp;cm²<span id="schule-area-maximum" hidden> · Maximum</span>
         </p>
         <div class="schule-checks">
-          <label><input id="schule-show-changes" type="checkbox"> <span>Seitenterme und Änderungen einzeichnen</span></label>
+          <label><input id="schule-show-changes" type="checkbox" checked> <span>Seitenterme und Änderungen einzeichnen</span></label>
           <label><input id="schule-set-one" type="checkbox"> <span>Rechteck für <i>x</i><sub>1</sub> = 2 einzeichnen</span></label>
           <label><input id="schule-set-two" type="checkbox"> <span>Rechteck für <i>x</i><sub>2</sub> = 5 einzeichnen</span></label>
           <label id="schule-max-option" hidden><input id="schule-set-max" type="checkbox"> <span><i>x</i> auf die Maximumstelle setzen</span></label>
@@ -430,7 +430,7 @@ let level=0,idx=0;function render(){let t=tasks[level][idx];$('progress').textCo
   get('reset').addEventListener('click', () => {
     exampleOne.checked = false;
     exampleTwo.checked = false;
-    changes.checked = false;
+    changes.checked = changes.defaultChecked;
     setX(0);
   });
 
