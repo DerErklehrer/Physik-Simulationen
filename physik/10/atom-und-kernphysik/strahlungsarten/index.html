@@ -16,9 +16,22 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ba65
 .feedback{min-height:1.5rem;font-weight:650}.feedback[aria-live]{margin:.8rem 0}.plot{margin:1rem 0}.bar{height:1rem;background:#edf1f2;border-radius:20px;overflow:hidden}.bar span{display:block;background:#971647;height:100%;transition:width .2s}.bar.background span{background:#526a76}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 figure{margin:0}img{width:min(100%,492px);height:auto;border:1px solid #bbc5c8}figcaption{font-size:.88rem}
+
+.uhrfall{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:1.6rem;align-items:start}
+.uhrfall h2{margin-top:0}.uhrfall img{max-width:22rem}.uhrfall details,.spuren details{margin:.8rem 0}
+summary{cursor:pointer;font-weight:650;color:var(--berry)}.spuren img{width:min(100%,760px)}.nachweise{font-size:.87rem}
+@media(max-width:630px){.uhrfall{grid-template-columns:1fr}.uhrfall figure{max-width:18rem}}
 </style></head><body>
 <header><a href="../">Atom- und Kernphysik</a><h1>Arten und Nachweis radioaktiver Strahlung</h1><p>Physik 10 · Stunde 2</p></header>
-<main><section id="abschirmung">
+<main><section id="nachweis" class="uhrfall">
+<div><h2>Aufgabe 1 · Kann eine alte Uhr radioaktiv sein?</h2>
+<p>Früher enthielten manche Leuchtzifferblätter Radium. Instabile Atomkerne können sich verändern und dabei Strahlung aussenden. Registriert ein Geiger-Müller-Zählrohr Strahlung, erzeugt es einen elektrischen Impuls.</p>
+<p><strong>22 Impulse in 60&nbsp;s mit Uhr.</strong> Welcher Vergleichswert hilft dir, diese Zahl einzuordnen?</p>
+<details><summary>Vergleichswert zeigen</summary><p>Ohne Uhr zählt das Gerät im Beispiel <strong>20 Impulse in 60&nbsp;s</strong>. Auch Strahlung aus der Umgebung trägt zum Zählwert bei.</p></details>
+<p class="legend">Beispielwerte für den Unterricht.</p></div>
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/8/88/Radium_Dial.jpg" width="340" height="340" alt="Historisches Zifferblatt mit Leuchtmarkierungen"><figcaption>Historisches Leuchtzifferblatt</figcaption></figure>
+</section>
+<section id="abschirmung">
 <h2>Aufgabe 2 · Abschirmung vergleichen</h2>
 <p>Wähle eine Quelle und einen Schirm. Vergleiche den Modellwert mit der Messung ohne Präparat. Welche Strahlungsart passt zur Quelle?</p>
 <div class="actions" id="sources" aria-label="Quellen"></div><br><div class="actions" id="shields" aria-label="Schirme"></div>
@@ -26,7 +39,20 @@ figure{margin:0}img{width:min(100%,492px);height:auto;border:1px solid #bbc5c8}f
 <div>Ohne Präparat · 20 Impulse in 60 s</div><div class="bar background"><span style="width:9.09%"></span></div></div>
 <div class="actions" id="types" aria-label="Strahlungsart wählen"></div><p class="feedback" id="s-feedback" aria-live="polite"></p>
 <p class="legend">Vereinfachte Modellwerte aus dem Arbeitsblatt. Pro Durchgang wird höchstens ein Schirm eingefügt.</p>
-</section></main><script>const get=id=>document.getElementById(id);
+</section><section id="urteil"><h2>Aufgabe 3 · Reichen 22 Impulse als Nachweis?</h2>
+<p>Mit Uhr zählt das Gerät im Beispiel 22 Impulse, ohne Uhr 20. Beide Messungen dauern 60&nbsp;s. Beurteile, ob sich damit ein zusätzlicher Beitrag der Uhr sicher nachweisen lässt.</p>
+<details><summary>Urteil vergleichen</summary><p>Aus dem kleinen Unterschied lässt sich kein sicherer zusätzlicher Beitrag ableiten. Die Zahl der Impulse schwankt. Wiederholte oder längere Messungen unter vergleichbaren Bedingungen verbessern die Aussage.</p></details>
+</section>
+<section id="nebelkammer" class="spuren"><h2>Spuren in der Nebelkammer</h2>
+<p>Vergleiche die sichtbaren Spuren links und rechts. Wie unterscheiden sich Dicke, Länge und Form?</p>
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/7/76/Particle_Tracks_in_AWAN_Expansion_Cloud_Chamber.jpg" width="5696" height="4288" loading="lazy" alt="Zwei Nebelkammeraufnahmen nebeneinander mit dickeren geraden Spuren links und dünneren unregelmäßigen Spuren rechts"></figure>
+<details><summary>Spuren einordnen</summary><p>Links sieht man vor allem dickere, eher gerade α-Spuren. Rechts sind die β-Spuren dünner und zum Teil gekrümmt. In einem dokumentierten Radon-Beispiel sind α-Spuren ungefähr 5&nbsp;cm lang. Auf diesen Fotos fehlt ein Maßstab. Wie lang die sichtbare Spur ist, hängt auch vom Bildausschnitt ab.</p></details>
+</section>
+<section class="nachweise" id="quellen"><h2>Quellen und Bildnachweise</h2><ul>
+<li>Uhrenfoto: Arma95, <a href="https://commons.wikimedia.org/wiki/File:Radium_Dial.jpg">Radium Dial.jpg</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</li>
+<li>Spurenfoto: Kebuk awan, <a href="https://commons.wikimedia.org/wiki/File:Particle_Tracks_in_AWAN_Expansion_Cloud_Chamber.jpg">Particle Tracks in AWAN Expansion Cloud Chamber.jpg</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+<li><a href="https://indico.cern.ch/event/501291/contributions/1177984/attachments/1260261/1862166/CloudChamber_Manual_160406.pdf#page=8">CERN SCoolLAB, Nebelkammer-Handreichung, S. 7</a>.</li>
+</ul></section></main><script>const get=id=>document.getElementById(id);
 let source=0,shield=0;
 function choices(box,items,choose){
  return items.map((item,i)=>{const b=document.createElement('button');b.type='button';b.textContent=item;b.addEventListener('click',()=>choose(i));get(box).append(b);return b})
@@ -46,3 +72,4 @@ function showS(){
 }
 showS()
 </script></body></html>
+
